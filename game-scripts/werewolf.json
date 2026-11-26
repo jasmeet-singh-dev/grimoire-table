@@ -1,0 +1,262 @@
+{
+  "name": "Werewolf",
+  "voting": "majority",
+  "deathsAt": "dawn",
+  "dayStyle": "seconded",
+  "callEveryRole": true,
+  "ghostVotes": false,
+  "introduction": [
+    "\"Villagers win if they kill all the werewolves. Werewolves win when there are as many werewolves as villagers left: one and one, two and two, and so on.\"",
+    "\"During the night everyone sleeps, and the werewolves kill a victim. On the first night, their victim is me, the moderator. The Seer and the other roles also act at night.\"",
+    "\"During the day everyone talks: tell the truth, lie, bluff, say who you are. Anything goes.\"",
+    "\"Anyone alive may nominate a suspect, and another player must second the nomination before we vote. Everyone alive then votes. If more than half of the living vote yes, that player is lynched at once, and the day is over.\""
+  ],
+  "teams": [
+    {
+      "id": "villagers",
+      "label": "Villagers",
+      "alignment": "good"
+    },
+    {
+      "id": "werewolves",
+      "label": "Werewolves",
+      "alignment": "evil"
+    }
+  ],
+  "steps": [
+    {
+      "id": "nightfall",
+      "name": "Nightfall",
+      "firstNight": 0,
+      "otherNight": 0,
+      "firstNightReminder": [
+        "\"It's night, everyone close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "otherNightReminder": [
+        "\"It's night, everyone close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ]
+    },
+    {
+      "id": "daytime",
+      "name": "Daytime",
+      "firstNight": 100,
+      "otherNight": 100,
+      "firstNightReminder": [
+        "\"It's daytime, everyone open your eyes.\"",
+        "Nobody died: the first night's victim was the moderator."
+      ],
+      "otherNightReminder": [
+        "\"It's daytime, everyone open your eyes.\"",
+        "Reveal who was killed by the Werewolves and the Witch, if anyone. Don't reveal the role they were.",
+        "To each player who died, say the same words, Hunter or not, so the words give nothing away:",
+        "\"[Name], you have died. If your card lets you act when you die, do it now: point at someone, or shake your head.\"",
+        "Wait a few seconds. If they point (the Hunter), that player dies too: say the same words to them."
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "villager",
+      "name": "Villager",
+      "team": "villagers",
+      "ability": "No special power. Find the werewolves and lynch them.",
+      "multiple": true
+    },
+    {
+      "id": "mason",
+      "name": "Mason",
+      "team": "villagers",
+      "ability": "There are 2 or 3 masons, wake up first night only to discover each other.",
+      "multiple": true,
+      "setupCount": {
+        "optional": true,
+        "table": [
+          {
+            "from": 0,
+            "count": 2
+          },
+          {
+            "from": 12,
+            "count": 3
+          }
+        ]
+      },
+      "firstNight": 10,
+      "firstNightReminder": [
+        "\"Masons, open your eyes.\"",
+        "Let them see each other.",
+        "\"Masons, close your eyes.\""
+      ]
+    },
+    {
+      "id": "bodyguard",
+      "name": "Bodyguard",
+      "team": "villagers",
+      "ability": "Human. Protects one (not self) against werewolves per night.",
+      "reminders": [
+        "Protected"
+      ],
+      "nightTargets": 1,
+      "protects": "demon",
+      "notSelf": true,
+      "targetToken": {
+        "label": "Protected",
+        "until": "dawn"
+      },
+      "firstNight": 20,
+      "otherNight": 20,
+      "firstNightReminder": [
+        "\"Bodyguard, open your eyes.\"",
+        "\"Bodyguard, protect someone.\"",
+        "Not themselves.",
+        "\"Bodyguard, close your eyes.\""
+      ],
+      "otherNightReminder": [
+        "\"Bodyguard, open your eyes.\"",
+        "\"Bodyguard, protect someone.\"",
+        "Not themselves.",
+        "\"Bodyguard, close your eyes.\""
+      ]
+    },
+    {
+      "id": "werewolf",
+      "name": "Werewolf",
+      "team": "werewolves",
+      "ability": "During the night kill off the Villagers and humans.",
+      "reminders": [
+        "Victim"
+      ],
+      "multiple": true,
+      "nightTargets": 1,
+      "kills": true,
+      "killsFrom": 2,
+      "setupCount": {
+        "table": [
+          {
+            "from": 0,
+            "count": 1
+          },
+          {
+            "from": 7,
+            "count": 2
+          },
+          {
+            "from": 12,
+            "count": 3
+          },
+          {
+            "from": 19,
+            "count": 4
+          }
+        ]
+      },
+      "targetToken": {
+        "label": "Victim",
+        "until": "dawn"
+      },
+      "firstNight": 30,
+      "otherNight": 30,
+      "firstNightReminder": [
+        "\"Werewolves, open your eyes.\"",
+        "Let them see each other. Tonight's victim is the moderator, so nobody dies.",
+        "\"Werewolves, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "otherNightReminder": [
+        "\"Werewolves, open your eyes.\"",
+        "\"Werewolves, choose a victim.\"",
+        "Make sure you know who the victim is.",
+        "\"Werewolves, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ]
+    },
+    {
+      "id": "seer",
+      "name": "Seer",
+      "team": "villagers",
+      "ability": "During the night, point to someone and the moderator will let you know with thumbs up or down if they're a werewolf or not.",
+      "reminders": [
+        "Seen"
+      ],
+      "nightTargets": 1,
+      "nightInfo": "is-evil",
+      "setupCount": {
+        "table": [
+          {
+            "from": 0,
+            "count": 1
+          }
+        ]
+      },
+      "targetToken": {
+        "label": "Seen",
+        "until": "never"
+      },
+      "firstNight": 40,
+      "otherNight": 40,
+      "firstNightReminder": [
+        "\"Seer, open your eyes.\"",
+        "\"Seer, point at someone.\"",
+        "Thumbs up if they are a werewolf, thumbs down if not.",
+        "\"Seer, close your eyes.\""
+      ],
+      "otherNightReminder": [
+        "\"Seer, open your eyes.\"",
+        "\"Seer, point at someone.\"",
+        "Thumbs up if they are a werewolf, thumbs down if not.",
+        "\"Seer, close your eyes.\""
+      ]
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "team": "villagers",
+      "ability": "Human. May once heal someone from death and may once kill someone.",
+      "reminders": [
+        "Healed",
+        "Poisoned",
+        "Heal used",
+        "Kill used"
+      ],
+      "nightTargets": 1,
+      "kills": true,
+      "saves": true,
+      "saveLimit": 1,
+      "killLimit": 1,
+      "usedLabels": {
+        "save": "Heal used",
+        "kill": "Kill used"
+      },
+      "firstNight": 50,
+      "otherNight": 50,
+      "firstNightReminder": [
+        "\"Witch, open your eyes.\"",
+        "No victim to show tonight: the werewolves' victim was me, the moderator. Show an open, empty hand.",
+        "\"Do you want to use your poison on someone tonight? Point at them, or shake your head.\"",
+        "Ask it the same way every night, even after the poison is used: then they just shake their head.",
+        "\"Witch, close your eyes.\""
+      ],
+      "otherNightReminder": [
+        "\"Witch, open your eyes.\"",
+        "Point at tonight's victim (the werewolves' choice), so only the Witch sees.",
+        "\"This player was attacked tonight. Do you want to use your healing potion to save them? Thumbs up, or thumbs down.\"",
+        "\"Do you want to use your poison on someone? Point at them, or shake your head.\"",
+        "Ask both questions every night, in the same words and at the same pace, even if a potion is used up: they answer thumbs down or a shake of the head. Nobody should be able to tell from your voice.",
+        "If they try a potion that is already used, give a silent sign agreed before the game (cross your hands: \"it's gone\") and carry on. Never say it out loud.",
+        "\"Witch, close your eyes.\""
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "team": "villagers",
+      "ability": "Human. When killed, the hunter gets to retaliate, killing one other player.",
+      "reminders": [
+        "Shot"
+      ],
+      "onDeath": "shoot"
+    }
+  ]
+}

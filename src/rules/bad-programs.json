@@ -1,0 +1,368 @@
+{
+  "about": "Programs that are broken on purpose: the app's checker (src/rules/check.ts) and the Python one (ml/grimoire_sim/blocks.py) must both reject every one, so the two can't drift apart.",
+  "programs": {
+    "not a list": {
+      "when": {
+        "night": "first"
+      },
+      "do": [
+        {
+          "kill": {}
+        }
+      ]
+    },
+    "an unknown night": [
+      {
+        "when": {
+          "night": "sometimes"
+        },
+        "do": [
+          {
+            "kill": {}
+          }
+        ]
+      }
+    ],
+    "an unknown effect": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": [
+          {
+            "explode": true
+          }
+        ]
+      }
+    ],
+    "a pick count that is text": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "who": {
+          "choose": "two"
+        },
+        "do": [
+          {
+            "kill": {}
+          }
+        ]
+      }
+    ],
+    "a pick count that is true": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "who": {
+          "choose": true
+        },
+        "do": [
+          {
+            "kill": {}
+          }
+        ]
+      }
+    ],
+    "an unknown actor": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "by": "everyone",
+        "do": [
+          {
+            "kill": {}
+          }
+        ]
+      }
+    ],
+    "a broken granted rule": [
+      {
+        "when": {
+          "dies": "any"
+        },
+        "do": [
+          {
+            "grant": {
+              "when": {
+                "night": "next"
+              },
+              "do": [
+                {
+                  "fly": 1
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "no when": [
+      {
+        "do": [
+          {
+            "kill": {}
+          }
+        ]
+      }
+    ],
+    "no do": [
+      {
+        "when": {
+          "night": "first"
+        }
+      }
+    ],
+    "nothing to do": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": []
+      }
+    ],
+    "an unknown rule key": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": [
+          {
+            "kill": {}
+          }
+        ],
+        "sometimes": true
+      }
+    ],
+    "two moments in one when": [
+      {
+        "when": {
+          "night": "first",
+          "day": true
+        },
+        "do": [
+          {
+            "kill": {}
+          }
+        ]
+      }
+    ],
+    "twice per game": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": [
+          {
+            "kill": {}
+          }
+        ],
+        "once": 2
+      }
+    ],
+    "a night number as text": [
+      {
+        "when": {
+          "night": "other"
+        },
+        "if": [
+          {
+            "fromNight": "2"
+          }
+        ],
+        "do": [
+          {
+            "kill": {}
+          }
+        ]
+      }
+    ],
+    "an unknown condition": [
+      {
+        "when": {
+          "night": "other"
+        },
+        "if": [
+          {
+            "raining": true
+          }
+        ],
+        "do": [
+          {
+            "kill": {}
+          }
+        ]
+      }
+    ],
+    "an unknown pick option": [
+      {
+        "when": {
+          "night": "each"
+        },
+        "who": {
+          "choose": 1,
+          "secretly": true
+        },
+        "do": [
+          {
+            "kill": {}
+          }
+        ]
+      }
+    ],
+    "a mark that lasts a week": [
+      {
+        "when": {
+          "night": "each"
+        },
+        "who": {
+          "choose": 1
+        },
+        "do": [
+          {
+            "mark": "Safe",
+            "until": "next week"
+          }
+        ]
+      }
+    ],
+    "an unknown lesson": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": [
+          {
+            "learn": "everything"
+          }
+        ]
+      }
+    ],
+    "an unknown question": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": [
+          {
+            "learn": {
+              "ask": "why",
+              "of": {
+                "evil": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "a question about nobody": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": [
+          {
+            "learn": {
+              "ask": "count",
+              "of": {}
+            }
+          }
+        ]
+      }
+    ],
+    "an unknown group part": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": [
+          {
+            "learn": {
+              "ask": "count",
+              "of": {
+                "tall": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "a memory with no time": [
+      {
+        "when": {
+          "night": "other"
+        },
+        "do": [
+          {
+            "learn": {
+              "ask": "any",
+              "of": {
+                "voted": "yesterday"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "a distance with no end": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": [
+          {
+            "learn": {
+              "ask": "distance",
+              "from": {
+                "demon": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "an unknown question key": [
+      {
+        "when": {
+          "night": "first"
+        },
+        "do": [
+          {
+            "learn": {
+              "ask": "count",
+              "of": {
+                "evil": true
+              },
+              "why": 1
+            }
+          }
+        ]
+      }
+    ],
+    "a broken condition on an effect": [
+      {
+        "when": {
+          "night": "each"
+        },
+        "who": {
+          "choose": 1
+        },
+        "do": [
+          {
+            "kill": {},
+            "if": [
+              {
+                "raining": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "a rule that is not an object": [
+      1
+    ]
+  }
+}

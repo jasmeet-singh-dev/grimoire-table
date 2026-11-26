@@ -1,0 +1,136 @@
+{
+ "townsperson": [],
+ "detective": [
+  {
+   "when": {
+    "night": "each"
+   },
+   "who": {
+    "choose": 1,
+    "not": [
+     "self"
+    ]
+   },
+   "do": [
+    {
+     "learn": "is-evil"
+    }
+   ]
+  }
+ ],
+ "doctor": [
+  {
+   "when": {
+    "night": "each"
+   },
+   "who": {
+    "choose": 1,
+    "not": [
+     "self"
+    ]
+   },
+   "do": [
+    {
+     "protect": "killers"
+    }
+   ]
+  }
+ ],
+ "vigilante": [
+  {
+   "when": {
+    "night": "other"
+   },
+   "who": {
+    "choose": 1,
+    "not": [
+     "self"
+    ],
+    "optional": true
+   },
+   "do": [
+    {
+     "kill": {}
+    }
+   ],
+   "once": true
+  }
+ ],
+ "mafioso": [
+  {
+   "when": {
+    "night": "each"
+   },
+   "who": {
+    "choose": 1,
+    "not": [
+     "mafia"
+    ]
+   },
+   "do": [
+    {
+     "kill": {}
+    }
+   ],
+   "by": "team",
+   "note": "The Mafia wake together and agree on one kill, from the first night."
+  }
+ ],
+ "godfather": [
+  {
+   "when": {
+    "always": true
+   },
+   "do": [
+    {
+     "registersAs": "good"
+    }
+   ],
+   "note": "Leads the Mafia's kill; shows up innocent to the Detective."
+  }
+ ],
+ "roleblocker": [
+  {
+   "when": {
+    "night": "each"
+   },
+   "who": {
+    "choose": 1
+   },
+   "do": [
+    {
+     "block": true
+    }
+   ],
+   "note": "Acts before everyone else."
+  }
+ ],
+ "framer": [
+  {
+   "when": {
+    "night": "each"
+   },
+   "who": {
+    "choose": 1
+   },
+   "do": [
+    {
+     "frame": true
+    }
+   ]
+  }
+ ],
+ "jester": [
+  {
+   "when": {
+    "dies": "executed"
+   },
+   "do": [
+    {
+     "win": "self"
+    }
+   ],
+   "note": "Killed at night, they simply lose."
+  }
+ ]
+}

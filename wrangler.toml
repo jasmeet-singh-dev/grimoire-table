@@ -1,0 +1,32 @@
+# The site, the game rooms and "Share this game" as one Cloudflare Worker
+name = "grimoire-table"
+main = "cloudflare/worker.ts"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "dist"
+run_worker_first = ["/room", "/api/*"]
+
+# One room per session code.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "GameRoom"
+
+[exports.GameRoom]
+type = "durable-object"
+storage = "sqlite"
+
+# Per visitor address. A whole table on one Wi-Fi shares an address, and comes back all at once.
+[[ratelimits]]
+name = "CONNECTIONS"
+namespace_id = "7101"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "NEW_ROOMS"
+namespace_id = "7102"
+simple = { limit = 10, period = 60 }
+
+# Shared games. Cloudflare makes the database on the first deploy. To switch sharing off, delete these two lines.
+[[d1_databases]]
+binding = "GAMES"

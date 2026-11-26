@@ -1,0 +1,43 @@
+{
+ "rules": [
+  {
+   "when": {
+    "always": true
+   },
+   "by": "storyteller",
+   "if": [
+    {
+     "evilAlive": "none"
+    }
+   ],
+   "do": [
+    {
+     "win": "good"
+    }
+   ]
+  },
+  {
+   "when": {
+    "always": true
+   },
+   "by": "storyteller",
+   "if": [
+    {
+     "evilAlive": "at-least-good"
+    }
+   ],
+   "do": [
+    {
+     "win": "evil"
+    }
+   ]
+  }
+ ],
+ "settings": {
+  "lynch": "majority",
+  "firstNight": "night",
+  "revealOnDeath": false,
+  "electedMayor": false,
+  "oneVotePerDay": false
+ }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <script>
+      // The saved colour theme, before anything draws (see src/utils/theme.ts).
+      try { var t = localStorage.getItem('grimoire-theme'); document.documentElement.dataset.theme = t === 'light' || t === 'system' ? t : 'dark' } catch (e) { document.documentElement.dataset.theme = 'dark' }
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09070a" />
+    <title>Grimoire</title>
+    <style>
+      /* The loader: drawn by the page itself, before any script arrives; React replaces it. */
+      .boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.1rem; background: #09070a; color: #e8dac0; font-family: Georgia, "Times New Roman", serif; text-align: center; }
+      .boot-flame { width: 1.1rem; height: 1.9rem; border-radius: 50% 50% 45% 45%; background: radial-gradient(circle at 50% 70%, #fff3c4, #ffb347 45%, transparent 72%); box-shadow: 0 0 2.5rem 0.6rem rgb(212 165 95 / 0.25); animation: boot-flicker 1.6s ease-in-out infinite alternate; }
+      .boot-title { font-size: 1.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
+      .boot-text { margin: 0; color: #bba585; font: 0.95rem system-ui, sans-serif; }
+      .boot-slow { display: none; max-width: 22rem; margin: 0; color: #bba585; font: 0.85rem system-ui, sans-serif; }
+      .boot.is-slow .boot-slow { display: block; }
+      @keyframes boot-flicker { from { transform: scale(1, 1); opacity: 0.85; } to { transform: scale(1.08, 0.94) translateY(-2px); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .boot-flame { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot" role="status" aria-live="polite">
+        <div class="boot-flame" aria-hidden="true"></div>
+        <div class="boot-title">Grimoire</div>
+        <p class="boot-text">Lighting the candles…</p>
+        <p class="boot-slow">Still loading. On a slow connection this can take a while; if nothing changes, check your connection and reload the page.</p>
+      </div>
+    </div>
+    <script>
+      // After 12 seconds still on the loader, say so (the app replaces the loader when it starts).
+      setTimeout(function () { var b = document.querySelector('.boot'); if (b) b.classList.add('is-slow') }, 12000)
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

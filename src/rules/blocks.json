@@ -1,0 +1,819 @@
+{
+  "about": "The rule language: every character is a short program of rules, each 'when -> if -> who -> do'. This file is the one list of building blocks, read by the app (src/rules/check.ts, compile.ts) and the Python engine (ml/grimoire_sim/blocks.py). A part's value is 'values' (one of a list), or 'type' (int, bool, string, object, list). 'means' says what it does, 'say' is the phrase used when the app has to hand it to the Storyteller ({v} is the value). No game's text is here: these are our own words, and the characters live in packs.",
+  "teams": [
+    "townsfolk",
+    "outsiders",
+    "minions",
+    "demons",
+    "travellers"
+  ],
+  "rule": {
+    "keys": [
+      "when",
+      "if",
+      "who",
+      "do",
+      "once",
+      "note",
+      "by"
+    ],
+    "by": {
+      "values": [
+        "self",
+        "demon",
+        "minions",
+        "storyteller",
+        "team"
+      ],
+      "means": "Who acts on this rule. Default self (the character's player); 'team': the evil team together, one choice between them.",
+      "say": {
+        "self": "",
+        "demon": "the Demon",
+        "minions": "the Minions",
+        "storyteller": "the Storyteller",
+        "team": "the evil team together"
+      }
+    },
+    "once": {
+      "values": [
+        true,
+        false,
+        "shared"
+      ],
+      "means": "Once per game. 'shared': one use between everyone who has the rule.",
+      "say": {
+        "true": "once per game",
+        "false": "",
+        "shared": "once per game, between them"
+      }
+    },
+    "note": {
+      "type": "string",
+      "means": "Why the rule is written this way, or what the Storyteller does for a by-hand part."
+    }
+  },
+  "when": {
+    "night": {
+      "values": [
+        "first",
+        "other",
+        "each",
+        "next"
+      ],
+      "means": "At night: the first night, every night but the first, every night, or only the coming night.",
+      "say": {
+        "first": "on the first night",
+        "other": "each night except the first",
+        "each": "each night",
+        "next": "the next night"
+      }
+    },
+    "day": {
+      "values": [
+        true,
+        "private"
+      ],
+      "means": "By day, in public, or 'private': in a private visit to the Storyteller.",
+      "say": {
+        "true": "by day",
+        "private": "by day, in private with the Storyteller"
+      }
+    },
+    "nominated": {
+      "type": "object",
+      "keys": {
+        "by": "team",
+        "first": "bool"
+      },
+      "means": "When this player is nominated (by: only by that team; first: only the first time).",
+      "say": "when they are nominated"
+    },
+    "dies": {
+      "values": [
+        "night",
+        "demon",
+        "executed",
+        "any"
+      ],
+      "means": "When this player dies: at night, to the Demon, by execution, or any way.",
+      "say": {
+        "night": "when they would die at night",
+        "demon": "when the Demon kills them",
+        "executed": "when they die by execution",
+        "any": "when they die"
+      }
+    },
+    "setup": {
+      "values": [
+        true
+      ],
+      "means": "When the bag is made, before the game.",
+      "say": "at setup"
+    },
+    "always": {
+      "values": [
+        true
+      ],
+      "means": "A lasting effect, with no moment of its own.",
+      "say": "always"
+    },
+    "anytime": {
+      "values": [
+        true
+      ],
+      "means": "At any moment, day or night.",
+      "say": "at any time"
+    },
+    "afterExecution": {
+      "values": [
+        true
+      ],
+      "means": "Straight after the day's execution.",
+      "say": "after an execution"
+    },
+    "demonDies": {
+      "values": [
+        true
+      ],
+      "means": "When the Demon dies.",
+      "say": "when the Demon dies"
+    },
+    "markedDies": {
+      "values": [
+        true
+      ],
+      "means": "When the player this character marked dies.",
+      "say": "when their marked player dies"
+    },
+    "dusk": {
+      "values": [
+        true
+      ],
+      "means": "As the day ends.",
+      "say": "at dusk"
+    }
+  },
+  "if": {
+    "diedToday": {
+      "values": [
+        "townsfolk",
+        "outsiders",
+        "minions",
+        "demons",
+        "travellers",
+        "anyone"
+      ],
+      "means": "Someone (of that team) died today.",
+      "say": "if one of the {v} died today"
+    },
+    "executedToday": {
+      "values": [
+        true
+      ],
+      "means": "Someone was executed today.",
+      "say": "if someone was executed today"
+    },
+    "diedTonight": {
+      "values": [
+        "self"
+      ],
+      "means": "This player died tonight.",
+      "say": "if they died tonight"
+    },
+    "demonDied": {
+      "type": "object",
+      "keys": {
+        "minAlive": "int"
+      },
+      "means": "The Demon died, with at least minAlive players alive.",
+      "say": "if the Demon died"
+    },
+    "fromNight": {
+      "type": "int",
+      "means": "Not before this night.",
+      "say": "from night {v}"
+    },
+    "aliveAtLeast": {
+      "type": "int",
+      "means": "At least this many players alive, counted just before the event (Travellers not counted).",
+      "say": "if at least {v} players are alive"
+    },
+    "targetIs": {
+      "type": "string",
+      "means": "The chosen player is this: 'self', 'demon', 'evil', 'good', or a character id.",
+      "say": "if they chose {v}"
+    },
+    "judgedMad": {
+      "values": [
+        "marked-character",
+        "outsider",
+        "self"
+      ],
+      "means": "The Storyteller judges the player was mad about this (the engine asks, never decides).",
+      "say": "if the Storyteller judges them mad"
+    },
+    "executedDied": {
+      "values": [
+        true
+      ],
+      "means": "Today's executed player died (they might have survived).",
+      "say": "if the executed player died"
+    },
+    "aliveExactly": {
+      "type": "int",
+      "means": "Exactly this many players alive (Travellers not counted).",
+      "say": "if exactly {v} players are alive"
+    },
+    "noExecutionToday": {
+      "values": [
+        true
+      ],
+      "means": "Nobody was executed today.",
+      "say": "if nobody was executed today"
+    },
+    "killedBy": {
+      "values": [
+        "demon"
+      ],
+      "means": "This player died tonight, killed by the Demon.",
+      "say": "if the Demon killed them"
+    },
+    "onDay": {
+      "type": "int",
+      "means": "Only on this day.",
+      "say": "on day {v}"
+    },
+    "happened": {
+      "type": "object",
+      "keys": {
+        "event": "string",
+        "when": "whens",
+        "byMe": "bool",
+        "none": "bool"
+      },
+      "means": "Something is in the game's memory: an event, when (today, tonight, last-night, ever), byMe: done by this player, none: it did NOT happen.",
+      "say": "if it happened"
+    },
+    "evilAlive": {
+      "values": [
+        "none",
+        "at-least-good"
+      ],
+      "means": "How many of the evil team are alive: none, or at least as many as everyone else.",
+      "say": {
+        "none": "if no evil player is alive",
+        "at-least-good": "if the evil team is as many as everyone else alive"
+      }
+    }
+  },
+  "who": {
+    "choose": {
+      "type": "int",
+      "means": "The player chooses this many players.",
+      "say": "they choose {v} player(s)"
+    },
+    "storytellerChooses": {
+      "type": "int",
+      "means": "The Storyteller picks this many players.",
+      "say": "the Storyteller picks {v} player(s)"
+    },
+    "chooseCharacter": {
+      "values": [
+        "good",
+        "any"
+      ],
+      "means": "The player chooses a character (a good one, or any).",
+      "say": "they choose a character"
+    },
+    "the": {
+      "values": [
+        "self",
+        "nominator",
+        "neighbours",
+        "executed",
+        "demon",
+        "marked",
+        "victim"
+      ],
+      "means": "A fixed player: themself, their nominator, their living neighbours, today's executee, the Demon, or the player they marked, or tonight's victim of the evil team.",
+      "say": {
+        "self": "to themself",
+        "nominator": "to their nominator",
+        "neighbours": "to their neighbours",
+        "executed": "to the executed player",
+        "demon": "to the Demon",
+        "marked": "to their marked player",
+        "victim": "to tonight's victim"
+      }
+    }
+  },
+  "whoOptions": {
+    "not": {
+      "type": "list",
+      "means": "Who may not be chosen: 'self', 'travellers', or a team."
+    },
+    "dead": {
+      "type": "bool",
+      "means": "Only dead players may be chosen."
+    },
+    "anyone": {
+      "type": "bool",
+      "means": "Dead players may be chosen too."
+    },
+    "upTo": {
+      "type": "bool",
+      "means": "Up to that many (fewer is fine)."
+    },
+    "optional": {
+      "type": "bool",
+      "means": "They may choose nobody."
+    },
+    "public": {
+      "type": "bool",
+      "means": "The choice is made out loud."
+    },
+    "sets": {
+      "type": "int",
+      "means": "Up to this many sets of the picks."
+    },
+    "team": {
+      "type": "string",
+      "means": "Only players of this team."
+    },
+    "inPlay": {
+      "type": "bool",
+      "means": "Only characters in play."
+    }
+  },
+  "do": {
+    "kill": {
+      "type": "object",
+      "keys": {
+        "passesOn": "bool"
+      },
+      "means": "They die. passesOn: a Demon choosing themself passes the Demon on to a Minion.",
+      "say": "they die"
+    },
+    "protect": {
+      "values": [
+        "demon",
+        "killers"
+      ],
+      "means": "Safe tonight from the evil team's kill (the Demon), or from every killer.",
+      "say": {
+        "demon": "they are safe from the evil team's kill tonight",
+        "killers": "they can't die tonight"
+      }
+    },
+    "safe": {
+      "values": [
+        "demon"
+      ],
+      "means": "This player can't be killed by the Demon.",
+      "say": "the Demon can't kill them"
+    },
+    "mark": {
+      "type": "string",
+      "means": "A reminder token on them (until: dawn, dusk, replaced, never).",
+      "say": "mark them '{v}'"
+    },
+    "learn": {
+      "values": [
+        "pair",
+        "evil-pairs",
+        "evil-neighbours",
+        "any-demon",
+        "executed-character",
+        "target-character",
+        "outsiders-in-play",
+        "good-and-evil",
+        "is-evil",
+        "marked-character",
+        "lunatic",
+        "different-type",
+        "in-play-character",
+        "abnormal-count",
+        "grimoire"
+      ],
+      "means": "The player is told something: a named lesson, or a question (see 'learn').",
+      "say": "they learn something"
+    },
+    "swapWithDemon": {
+      "values": [
+        true
+      ],
+      "means": "If they chose the Demon, the two swap characters and sides.",
+      "say": "if they chose the Demon, they swap"
+    },
+    "gainExecuted": {
+      "values": [
+        true
+      ],
+      "means": "Has the ability of the latest player executed.",
+      "say": "they have the latest executee's ability"
+    },
+    "addsToBag": {
+      "type": "string",
+      "means": "At setup, that character goes in the bag in place of a Townsfolk.",
+      "say": "add the {v} to the bag"
+    },
+    "transformsIfChosen": {
+      "type": "string",
+      "means": "That character, if chosen, becomes a Townsfolk not in play.",
+      "say": "if they choose the {v}, it changes"
+    },
+    "minionsLearn": {
+      "values": [
+        true
+      ],
+      "means": "Every Minion learns this character is in play.",
+      "say": "the Minions learn this character is in play"
+    },
+    "mad": {
+      "values": [
+        "pick",
+        "self"
+      ],
+      "means": "Their pick must be 'mad' about something, or they must be mad about themself.",
+      "say": "madness"
+    },
+    "markEach": {
+      "type": "list",
+      "means": "A different token on each pick, in order.",
+      "say": "mark each pick"
+    },
+    "executeNominator": {
+      "values": [
+        true
+      ],
+      "means": "The nominator is executed.",
+      "say": "the nominator is executed"
+    },
+    "killIfDemon": {
+      "values": [
+        true
+      ],
+      "means": "They die if they are the Demon.",
+      "say": "they die if they are the Demon"
+    },
+    "deflectKill": {
+      "values": [
+        true
+      ],
+      "means": "Another player might die instead.",
+      "say": "another player might die instead"
+    },
+    "registersAs": {
+      "values": [
+        "evil",
+        "good"
+      ],
+      "means": "Might register as this side (the Storyteller decides each time).",
+      "say": "they might register as {v}"
+    },
+    "seesAs": {
+      "values": [
+        "townsfolk",
+        "outsiders",
+        "minions",
+        "demons",
+        "travellers"
+      ],
+      "means": "Believes they are a character of this team.",
+      "say": "they think they are one of the {v}"
+    },
+    "outsiders": {
+      "type": "list",
+      "means": "At setup, the Outsider count changes by one of these.",
+      "say": "change the Outsider count"
+    },
+    "byHand": {
+      "values": [
+        "learn",
+        "become",
+        "change-side",
+        "gain-ability",
+        "lose-ability",
+        "drunk-or-poisoned",
+        "madness",
+        "win-or-lose",
+        "vote",
+        "death",
+        "other"
+      ],
+      "means": "No block for this yet: the Storyteller does it (the rule's note says what).",
+      "say": "by hand"
+    },
+    "become": {
+      "values": [
+        "dead-demon",
+        "townsfolk-not-in-play",
+        "chosen-character"
+      ],
+      "means": "They become another character: the dead Demon, a Townsfolk not in play, or the character chosen.",
+      "say": {
+        "dead-demon": "they become the Demon",
+        "townsfolk-not-in-play": "they become a Townsfolk not in play",
+        "chosen-character": "they become the chosen character"
+      }
+    },
+    "swapCharacters": {
+      "values": [
+        true
+      ],
+      "means": "The two chosen swap characters; their sides stay.",
+      "say": "the two swap characters"
+    },
+    "gainAbility": {
+      "values": [
+        "marked"
+      ],
+      "means": "They gain the marked player's ability.",
+      "say": "they gain their marked player's ability"
+    },
+    "regainAbility": {
+      "values": [
+        "dusk"
+      ],
+      "means": "A dead player has their ability again until dusk.",
+      "say": "they have their ability again until dusk"
+    },
+    "execute": {
+      "values": [
+        true
+      ],
+      "means": "The Storyteller executes them (the day's one execution).",
+      "say": "they are executed"
+    },
+    "win": {
+      "values": [
+        "good",
+        "evil",
+        "own-team",
+        "other-team",
+        "self"
+      ],
+      "means": "The game ends and that side wins (own-team: this player's side; self: this player alone).",
+      "say": {
+        "good": "good wins",
+        "evil": "evil wins",
+        "own-team": "their team wins",
+        "other-team": "their team loses",
+        "self": "they win alone"
+      }
+    },
+    "ask": {
+      "values": [
+        "yes-no",
+        "advice",
+        "true-and-false"
+      ],
+      "means": "The Storyteller answers in private: yes or no, advice, or one true and one false thing.",
+      "say": {
+        "yes-no": "they ask a yes/no question",
+        "advice": "they get advice",
+        "true-and-false": "they learn one true and one false thing"
+      }
+    },
+    "nominations": {
+      "type": "object",
+      "keys": {
+        "by": "string",
+        "mustInclude": "string"
+      },
+      "means": "Who may nominate (e.g. only the Storyteller).",
+      "say": "change who nominates"
+    },
+    "extraNomination": {
+      "type": "int",
+      "means": "More nominations are allowed after the day's execution.",
+      "say": "{v} more nomination(s) today"
+    },
+    "swapSeats": {
+      "values": [
+        true
+      ],
+      "means": "The chosen pairs swap seats.",
+      "say": "the pairs swap seats"
+    },
+    "noPrivateTalk": {
+      "values": [
+        true
+      ],
+      "means": "Nobody may talk in private.",
+      "say": "no private talking"
+    },
+    "grant": {
+      "type": "object",
+      "means": "Another player gets a rule of their own (a whole rule, with its own 'by').",
+      "say": "another player acts"
+    },
+    "drunk": {
+      "values": [
+        true
+      ],
+      "means": "This player is always drunk.",
+      "say": "they are drunk"
+    },
+    "votesOnlyWith": {
+      "type": "string",
+      "means": "May vote only if the player marked with this token votes too.",
+      "say": "they may only vote with their '{v}'"
+    },
+    "guessCharacters": {
+      "values": [
+        true
+      ],
+      "means": "Names a character for each chosen player, out loud.",
+      "say": "they guess characters"
+    },
+    "block": {
+      "values": [
+        true
+      ],
+      "means": "Their ability does nothing tonight.",
+      "say": "their ability does nothing tonight"
+    },
+    "frame": {
+      "values": [
+        true
+      ],
+      "means": "They look evil to investigations tonight.",
+      "say": "they look evil tonight"
+    }
+  },
+  "doOptions": {
+    "team": {
+      "type": "string",
+      "means": "Which team the lesson is about."
+    },
+    "until": {
+      "values": [
+        "dawn",
+        "dusk",
+        "replaced",
+        "never"
+      ],
+      "means": "How long a mark stays."
+    },
+    "if": {
+      "type": "list",
+      "means": "Conditions on this effect alone."
+    }
+  },
+  "learn": {
+    "asks": {
+      "count": "How many players are in the group.",
+      "any": "Is anyone in the group (yes or no).",
+      "same-side": "Are all of the group on the same side.",
+      "pairs": "How many neighbouring pairs are both in the group.",
+      "distance": "Seats from a player in 'from' to the nearest in 'to'.",
+      "characters": "Which characters are in the group.",
+      "who": "Which players are in the group."
+    },
+    "questionKeys": [
+      "ask",
+      "of",
+      "from",
+      "to",
+      "redHerring"
+    ],
+    "whens": [
+      "today",
+      "tonight",
+      "last-night",
+      "ever"
+    ],
+    "group": {
+      "alive": {
+        "type": "bool",
+        "means": "Living players."
+      },
+      "dead": {
+        "type": "bool",
+        "means": "Dead players."
+      },
+      "neighbours": {
+        "type": "bool",
+        "means": "The learner's nearest living neighbours."
+      },
+      "chosen": {
+        "type": "bool",
+        "means": "This rule's picks."
+      },
+      "others": {
+        "type": "bool",
+        "means": "Everyone but the learner."
+      },
+      "evil": {
+        "type": "bool",
+        "means": "Registers as evil."
+      },
+      "good": {
+        "type": "bool",
+        "means": "Registers as good."
+      },
+      "demon": {
+        "type": "bool",
+        "means": "Registers as a Demon."
+      },
+      "team": {
+        "type": "string",
+        "means": "Registers as this team."
+      },
+      "character": {
+        "type": "string",
+        "means": "Registers as this character."
+      },
+      "voted": {
+        "type": "whens",
+        "means": "Voted (when)."
+      },
+      "nominator": {
+        "type": "whens",
+        "means": "Nominated someone (when)."
+      },
+      "nominee": {
+        "type": "whens",
+        "means": "Was nominated (when)."
+      },
+      "woke": {
+        "type": "whens",
+        "means": "Woke for their own ability (when)."
+      },
+      "died": {
+        "type": "whens",
+        "means": "Died (when)."
+      },
+      "executed": {
+        "type": "whens",
+        "means": "Was executed (when)."
+      },
+      "guessedRight": {
+        "type": "whens",
+        "means": "Was guessed right (when)."
+      }
+    },
+    "aliases": {
+      "evil-neighbours": {
+        "ask": "count",
+        "of": {
+          "neighbours": true,
+          "evil": true
+        }
+      },
+      "evil-pairs": {
+        "ask": "pairs",
+        "of": {
+          "evil": true
+        }
+      },
+      "any-demon": {
+        "ask": "any",
+        "of": {
+          "chosen": true,
+          "demon": true
+        },
+        "redHerring": true
+      },
+      "is-evil": {
+        "ask": "any",
+        "of": {
+          "chosen": true,
+          "evil": true
+        }
+      }
+    }
+  },
+  "game": {
+    "about": "A game's own rules, beside its characters (packs/<name>/game.json): 'rules' is a program (who wins, run by the Storyteller), 'settings' how the day works.",
+    "settings": {
+      "lynch": {
+        "values": [
+          "majority",
+          "threshold"
+        ],
+        "means": "A lynch needs more than half of the living ('majority'), or the most votes over a bar ('threshold')."
+      },
+      "firstNight": {
+        "values": [
+          "night",
+          "day"
+        ],
+        "means": "The game opens with a night (roles are given out) or a day."
+      },
+      "revealOnDeath": {
+        "type": "bool",
+        "means": "A dead player's card is shown (a table's choice; default off)."
+      },
+      "electedMayor": {
+        "type": "bool",
+        "means": "The village may elect a Mayor whose vote counts twice (a table's choice)."
+      },
+      "oneVotePerDay": {
+        "type": "bool",
+        "means": "Each player votes on one nomination a day (a table's choice)."
+      }
+    }
+  }
+}

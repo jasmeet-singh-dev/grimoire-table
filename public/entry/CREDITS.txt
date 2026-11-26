@@ -1,0 +1,17 @@
+# Welcome-screen assets
+
+Shrunk and repacked for the web (textures at 512–1024 px, WebP). Originals:
+
+| File | What | From | Licence |
+|---|---|---|---|
+| `table-props.glb` | Candlesticks, loose candles, book stack, scroll, chalice, coins, key, potions | Fantasy Props MegaKit (Standard) by Quaternius, https://quaternius.com | CC0 1.0 |
+| `table-props.glb` | Puppet on strings (colours aged) | "Puppet" by Dakota_Du, https://poly.pizza/m/YPZn9gfNCe | CC-BY 3.0 (credit required) |
+| `table-props.glb` | Rag doll (colours aged) | "Doll" by CreativeTrio, https://poly.pizza/m/YUAwclCDrF | CC0 1.0 |
+| `table-props.glb` | Magic wand | "Magic wand" by Poly by Google, https://poly.pizza/m/3BimNRerzc8 | CC-BY 3.0 (credit required) |
+| (drawn in code) | Dice, pawns, the grimoire's shape, the table | Made for this app | — |
+| `table-props.glb` | Wolf (shown as a bronze figurine) | Wolf by Quaternius, https://poly.pizza/m/P1gU3Qkr9r | CC0 1.0 |
+| `wood.webp` | Tabletop | Wood Table Worn, Poly Haven, https://polyhaven.com/a/wood_table_worn | CC0 1.0 |
+| `leather.webp` | Grimoire cover | Leather Red 02, Poly Haven, https://polyhaven.com/a/leather_red_02 | CC0 1.0 |
+| `card-slide-1.mp3`, `card-slide-2.mp3`, `card-place.mp3` | Card sounds (converted from OGG, mono) | Boardgame Pack by Kenney, https://kenney.nl/assets/boardgame-pack | CC0 1.0 |
+| `card-back.webp` | Card back (darkened, gold border added) | Boardgame Pack by Kenney, https://kenney.nl/assets/boardgame-pack | CC0 1.0 |
+| `private/crown.glb` | Gold crown | "Kings Crown", free download from CGTrader | No licence file came with it: **private use only**. Kept out of the public export; the scene runs without it. |

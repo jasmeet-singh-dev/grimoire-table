@@ -1,0 +1,4 @@
+{
+  // Tailwind v4 uses @theme, @utility etc., which VS Code's built-in CSS checker doesn't know.
+  "css.lint.unknownAtRules": "ignore"
+}

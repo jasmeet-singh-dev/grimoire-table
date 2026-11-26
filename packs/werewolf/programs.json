@@ -1,0 +1,137 @@
+{
+ "villager": [],
+ "mason": [
+  {
+   "when": {
+    "night": "first"
+   },
+   "do": [
+    {
+     "learn": {
+      "ask": "who",
+      "of": {
+       "character": "mason",
+       "others": true
+      }
+     }
+    }
+   ],
+   "note": "The Masons wake on the first night to see each other."
+  }
+ ],
+ "bodyguard": [
+  {
+   "when": {
+    "night": "each"
+   },
+   "who": {
+    "choose": 1,
+    "not": [
+     "self"
+    ]
+   },
+   "do": [
+    {
+     "protect": "demon"
+    },
+    {
+     "mark": "Protected",
+     "until": "dawn"
+    }
+   ]
+  }
+ ],
+ "werewolf": [
+  {
+   "when": {
+    "night": "other"
+   },
+   "who": {
+    "choose": 1,
+    "not": [
+     "werewolves"
+    ]
+   },
+   "do": [
+    {
+     "kill": {}
+    }
+   ],
+   "by": "team",
+   "note": "The wolves wake together on the first night; they first kill on the second."
+  }
+ ],
+ "seer": [
+  {
+   "when": {
+    "night": "each"
+   },
+   "who": {
+    "choose": 1,
+    "not": [
+     "self"
+    ]
+   },
+   "do": [
+    {
+     "learn": "is-evil"
+    }
+   ]
+  }
+ ],
+ "witch": [
+  {
+   "when": {
+    "night": "each"
+   },
+   "who": {
+    "the": "victim",
+    "optional": true
+   },
+   "do": [
+    {
+     "protect": "killers"
+    }
+   ],
+   "once": true,
+   "note": "Shown tonight's victim, she may heal them (once per game)."
+  },
+  {
+   "when": {
+    "night": "each"
+   },
+   "who": {
+    "choose": 1,
+    "not": [
+     "self"
+    ],
+    "optional": true
+   },
+   "do": [
+    {
+     "kill": {}
+    }
+   ],
+   "once": true
+  }
+ ],
+ "hunter": [
+  {
+   "when": {
+    "dies": "any"
+   },
+   "who": {
+    "choose": 1,
+    "not": [
+     "self"
+    ]
+   },
+   "do": [
+    {
+     "kill": {}
+    }
+   ],
+   "note": "When they die, they take one player with them."
+  }
+ ]
+}

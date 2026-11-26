@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+/* Design tokens. Tailwind turns each --color-* name into classes,
+   for example --color-panel becomes bg-panel and text-panel. */
+@theme {
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  /* Titles: a carved serif, as on an old grimoire's cover. */
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+
+  /* Dark surfaces: page < sunken < panel < raised < token */
+  --color-page: #09070a; /* the page behind everything */
+  --color-sunken: #130e13; /* segmented-control tracks, dead tokens */
+  --color-panel: #1d161b; /* the seat panel, cards, buttons */
+  --color-raised: #2b2026; /* hover and pressed states */
+  --color-token: #2a1f27; /* character tokens */
+  --color-line: #57432f; /* borders and dividers */
+
+  /* Warm parchment-coloured text, a little below white so it doesn't glare in a dark room */
+  --color-fg: #e8dac0;
+  --color-fg-muted: #bba585; /* about 7.5:1 on panel */
+  --color-accent: #d4a55f; /* gold: pressed reminders, counts */
+
+  /* Team colours (always paired with a shape and a label) */
+  --color-team-good: #7ab6ea;
+  --color-team-evil: #ee7068;
+  --color-team-other: #e6b450;
+
+  --color-focus: #ffd27a;
+}
+
+/* Text-size setting: all rem-based sizes scale with this one number. */
+html {
+  font-size: calc(100% * var(--text-scale, 1));
+}
+
+/* Dark page: a faint candle glow from the top, and a grain drawn by an SVG noise filter. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-page);
+  background-image: radial-gradient(ellipse 80% 45% at 50% -5%, rgb(227 180 108 / 0.09), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0 0.7 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+/* A clear keyboard focus outline on every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Sliders, checkboxes and radio buttons in the gold, not the browser's bright blue. */
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-accent);
+}
+
+/* ---- Motion: short and quiet, never in the way ---- */
+
+/* A screen fades in when you move between the welcome screen, the grimoire and a player's screen. */
+.screen-in { animation: fade-in 0.4s ease-out both; }
+/* Cards rise into place when they appear (a new phase, a panel opened). */
+.rise-in { animation: rise-in 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+/* Full-screen dialogs and reveals fade in. */
+[role="dialog"][aria-modal="true"] { animation: fade-in 0.25s ease-out both; }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Respect people who ask their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Parchment theme, chosen in the settings ("Parchment", or "Follow device" on a light device).
+   Dark is the default. Each text colour keeps strong contrast on the light panels. */
+:root[data-theme="light"] {
+  --color-page: #e6d6b6;
+  --color-sunken: #dcc8a2;
+  --color-panel: #f1e4c7;
+  --color-raised: #e7d4ad;
+  --color-token: #f8eed8;
+  --color-line: #a98957;
+  --color-fg: #2b1a0e;
+  --color-fg-muted: #523a22;
+  --color-accent: #6e400e;
+  --color-team-good: #1b5791;
+  --color-team-evil: #8f1d1d;
+  --color-team-other: #614600;
+  --color-focus: #9a5a00;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --color-page: #e6d6b6;
+    --color-sunken: #dcc8a2;
+    --color-panel: #f1e4c7;
+    --color-raised: #e7d4ad;
+    --color-token: #f8eed8;
+    --color-line: #a98957;
+    --color-fg: #2b1a0e;
+    --color-fg-muted: #523a22;
+    --color-accent: #6e400e;
+    --color-team-good: #1b5791;
+    --color-team-evil: #8f1d1d;
+    --color-team-other: #614600;
+    --color-focus: #9a5a00;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] body {
+  background-image: none;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] body {
+    background-image: none;
+  }
+}
+
+/* Titles in the display serif. */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+/* What players see at night (token reveals, the grimoire shown to a player, the opening
+   reading) stays dark in every theme: easy on the eyes in a dark room. */
+.night-dark {
+  --color-sunken: #130e13;
+  --color-panel: #1d161b;
+  --color-raised: #2b2026;
+  --color-token: #2a1f27;
+  --color-line: #57432f;
+  --color-fg: #e8dac0;
+  --color-fg-muted: #bba585;
+  --color-accent: #d4a55f;
+  --color-team-good: #7ab6ea;
+  --color-team-evil: #ee7068;
+  --color-team-other: #e6b450;
+  --color-focus: #ffd27a;
+  color-scheme: dark;
+  color: var(--color-fg);
+}
+
+/* ---- The players' Town Square (on their phones) ---- */
+
+/* The sky and the village, with the phase written across it. Always dark, in every theme. */
+.town-header { position: relative; overflow: hidden; min-height: 17rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.town-header-tall { min-height: min(46vh, 24rem); }
+.town-title { position: relative; margin-top: 2.6rem; padding: 0 1rem; text-shadow: 0 1px 3px #000, 0 0 14px rgb(0 0 0 / 0.8); }
+.town-you {
+  position: absolute; top: 0.6rem; right: 0.75rem; z-index: 1; padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 0.8rem;
+  background: rgb(12 9 13 / 0.6); border: 1px solid rgb(227 180 108 / 0.25);
+}
+.town-dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; margin-right: 0.4rem; }
+.town-sky { position: absolute; inset: 0; }
+/* Night is the sky itself; the day lies over it and fades. */
+.town-sky { background: linear-gradient(180deg, #070a18 0%, #111a35 55%, #2a2238 85%, #35242c 100%); }
+.town-sky::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #2a1d2b 0%, #5c3230 45%, #a8602f 80%, #cf8a3f 100%); opacity: 0; transition: opacity 4s ease-in-out; }
+.town-sky-day::before { opacity: 1; }
+.town-stars { position: absolute; inset: 0; fill: #e9e2ff; transition: opacity 2.5s ease-in-out 2s; }
+.town-sky-day .town-stars { opacity: 0; transition-delay: 0s; }
+.town-stars circle { animation: twinkle 4.5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.25; } to { opacity: 0.95; } }
+.town-orb { position: absolute; border-radius: 50%; }
+.town-sun { left: 50%; bottom: 2.2rem; width: 6rem; height: 6rem; background: radial-gradient(circle, #ffe3a3, #f5a94a 70%); box-shadow: 0 0 80px 30px rgb(255 180 90 / 0.4); }
+.town-moon { right: 12%; top: 3.2rem; width: 3.2rem; height: 3.2rem; background: radial-gradient(circle at 38% 36%, #f3efe2, #b9bccb 75%); box-shadow: 0 0 45px 12px rgb(160 180 255 / 0.28); }
+/* What goes down goes first; the other rises after it. */
+.town-sun { transform: translate(-50%, 0); transition: transform 3.5s cubic-bezier(0.3, 0, 0.3, 1) 1.2s, opacity 1s linear 1.2s; }
+.town-sky-night .town-sun { transform: translate(-190%, 14rem); opacity: 0; transition: transform 3.5s cubic-bezier(0.5, 0, 0.8, 0.6), opacity 1s linear 2.5s; }
+.town-moon { transform: none; transition: transform 3.5s cubic-bezier(0.2, 0.4, 0.3, 1) 1.5s, opacity 1s linear 1.5s; }
+.town-sky-day .town-moon { transform: translate(4rem, 15rem); opacity: 0; transition: transform 2.8s cubic-bezier(0.5, 0, 0.8, 0.6), opacity 1s linear 1.8s; }
+@media (prefers-reduced-motion: reduce) { .town-sky::before, .town-sky .town-stars, .town-sky .town-orb { transition: none; } }
+.town-hill { position: absolute; left: -10%; right: -10%; bottom: -3.4rem; height: 4.6rem; border-radius: 50% 50% 0 0; background: #0b0809; }
+.town-hill-far { bottom: -1.2rem; left: -45%; right: 30%; height: 5.6rem; border-radius: 50%; background: rgb(18 14 24 / 0.75); }
+.town-village { position: absolute; left: 50%; bottom: 0.7rem; transform: translateX(-50%); width: min(94%, 44rem); height: 6.2rem; fill: #120d13; overflow: visible; }
+.town-eaves { fill: none; stroke: rgb(227 180 108 / 0.28); stroke-width: 1; }
+.town-window { fill: #ffbf5e; filter: drop-shadow(0 0 4px rgb(255 180 80 / 0.9)); animation: window-glow 3.5s ease-in-out infinite alternate; }
+.town-window-dark { fill: #2a2129; }
+.town-pane { fill: none; stroke: #120d13; stroke-width: 1.3; }
+@keyframes window-glow { from { opacity: 0.78; } to { opacity: 1; } }
+
+/* One column on phones; on wide screens the circle on the left, everything else beside it. */
+.town-page { display: grid; gap: 1.25rem; max-width: 74rem; }
+.town-page > * { min-width: 0; }
+.town-side { display: grid; gap: 1.25rem; align-content: start; }
+@media (min-width: 900px) {
+  .town-page { grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 1fr); grid-template-rows: auto 1fr; column-gap: 2.5rem; }
+  .town-square { grid-column: 1; grid-row: 1 / span 2; }
+  .town-me, .town-side { grid-column: 2; }
+}
+.town-death { margin-top: 0.75rem; padding: 0.6rem 1rem; border-radius: 0.75rem; text-align: center; font-weight: 700; color: var(--color-team-evil); border: 1px solid var(--color-team-evil); background: var(--color-sunken); }
+.town-tips li { display: flex; gap: 0.75rem; padding: 0.4rem 0; }
+.town-team { margin: 1rem 0 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--color-line); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-accent); }
+
+/* Seats around the fire. Sizes go down as the table fills up. */
+.town-circle { --token: 3.6rem; --seat: 6.5rem; position: relative; width: 100%; max-width: 42rem; margin: 0 auto 2.25rem; aspect-ratio: 1; }
+.town-circle ol { list-style: none; margin: 0; padding: 0; }
+.town-circle[data-crowd="busy"] { --token: 3.2rem; --seat: 5.5rem; }
+.town-circle[data-crowd="full"] { --token: 2.8rem; --seat: 5rem; }
+.town-ground { position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed var(--color-line); background: radial-gradient(circle, rgb(230 140 50 / 0.2), rgb(200 100 30 / 0.07) 45%, transparent 70%); }
+.town-seat { position: absolute; width: var(--seat); display: flex; flex-direction: column; align-items: center; text-align: center; transform: translate(-50%, calc(var(--token) / -2)); line-height: 1.2; }
+.town-token {
+  position: relative; display: grid; place-items: center; flex: none; width: var(--token); height: var(--token); border-radius: 9999px;
+  border: 3px solid var(--color-accent); background: radial-gradient(circle at 35% 30%, var(--color-raised), var(--color-token) 70%);
+  font-family: var(--font-display); font-weight: 700; font-size: calc(var(--token) * 0.36);
+  box-shadow: 0 0 18px rgb(227 180 108 / 0.25), 0 6px 14px rgb(0 0 0 / 0.35); transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+button.town-token:not(:disabled) { cursor: pointer; }
+button.town-token:not(:disabled):hover { transform: scale(1.07); }
+.town-dead { border-color: var(--color-line); border-radius: 45% 45% 18% 18%; color: var(--color-fg-muted); background: var(--color-sunken); box-shadow: none; }
+.town-mine { border-width: 4px; box-shadow: 0 0 0 4px rgb(227 180 108 / 0.25), 0 0 26px rgb(227 180 108 / 0.55); }
+.town-block { border-color: var(--color-team-evil); box-shadow: 0 0 0 4px rgb(238 112 104 / 0.25), 0 0 26px rgb(238 112 104 / 0.6); }
+.town-ghost { position: absolute; right: -0.45rem; top: -0.45rem; font-size: 1rem; line-height: 1; }
+.town-name { margin-top: 0.25rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.town-note { font-size: 0.72rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.town-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); width: 9rem; text-align: center; line-height: 1.35; }
+.town-centre p:first-of-type { font-family: var(--font-display); font-size: 1.15rem; }
+.town-centre p:last-of-type { font-size: 0.8rem; }
+.town-fire { position: relative; display: block; width: 7rem; height: 6rem; margin: 0 auto; background: radial-gradient(circle at 50% 62%, rgb(255 170 70 / 0.5), rgb(200 90 30 / 0.2) 45%, transparent 70%); }
+.town-flame { position: absolute; left: 50%; bottom: 1.15rem; width: 2.1rem; height: 3.2rem; margin-left: -1.05rem; border-radius: 50% 50% 48% 48% / 70% 70% 32% 32%; background: radial-gradient(ellipse at 50% 80%, #fff3c4, #ffb347 45%, #e2622a 80%, transparent 100%); transform-origin: 50% 100%;
+  animation: flicker 1.6s ease-in-out infinite alternate; }
+.town-logs::before, .town-logs::after { content: ""; position: absolute; left: 50%; bottom: 0.8rem; width: 3.4rem; height: 0.55rem; margin-left: -1.7rem; border-radius: 0.3rem; background: linear-gradient(180deg, #7a4a28, #3b2212); transform: rotate(12deg); }
+.town-logs::after { transform: rotate(-12deg); }
+@keyframes flicker {
+  0% { transform: scale(1) skewX(0); opacity: 0.92; }
+  35% { transform: scale(0.94, 1.1) skewX(3deg); opacity: 1; }
+  70% { transform: scale(1.05, 0.93) skewX(-3deg); opacity: 0.88; }
+  100% { transform: scale(0.98, 1.05) skewX(1deg); opacity: 0.97; }
+}
+@media (max-width: 560px) {
+  .town-moon { right: 8%; top: 8.6rem; width: 2.4rem; height: 2.4rem; }
+  .town-circle { --token: 3rem; --seat: 4.9rem; aspect-ratio: 4 / 5; font-size: 0.88rem; }
+  .town-circle[data-crowd="busy"] { --token: 2.6rem; --seat: 4.2rem; aspect-ratio: 3 / 4; font-size: 0.78rem; }
+  .town-circle[data-crowd="full"] { --token: 2.1rem; --seat: 3.4rem; aspect-ratio: 5 / 8; font-size: 0.7rem; }
+}
+
+/* A player's own character: a card face down, and its face. */
+.role-card-back {
+  display: flex; align-items: center; gap: 1.1rem; width: 100%; padding: 0.9rem 1.1rem; text-align: left; border-radius: 1rem;
+  border: 1px solid var(--color-accent); background: linear-gradient(100deg, var(--color-raised), var(--color-panel) 60%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); transition: box-shadow 0.2s, transform 0.2s;
+}
+.role-card-back img { width: 4.2rem; aspect-ratio: 5 / 7.2; object-fit: cover; border-radius: 0.4rem; border: 2px solid #e8dcc0; box-shadow: 0 6px 16px rgb(0 0 0 / 0.5); transform: rotate(-5deg); transition: transform 0.25s; }
+.role-card-back:hover { box-shadow: 0 12px 32px rgb(0 0 0 / 0.35), 0 0 22px rgb(227 180 108 / 0.35); }
+.role-card-back:hover img { transform: rotate(0) translateY(-3px); }
+.role-card-back strong { display: block; font-family: var(--font-display); font-size: 1.25rem; color: var(--color-accent); }
+.role-card-back small { font-size: 0.85rem; color: var(--color-fg-muted); }
+.role-card { display: grid; gap: 0.5rem; justify-items: center; padding: 1.25rem; text-align: center; border-radius: 1rem; border: 2px solid var(--color-team-other); background: var(--color-panel); box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); animation: card-turn 0.4s ease-out both; }
+.role-card-good { border-color: var(--color-team-good); }
+.role-card-evil { border-color: var(--color-team-evil); }
+@keyframes card-turn { from { transform: perspective(60rem) rotateY(85deg); opacity: 0.3; } to { transform: none; opacity: 1; } }
+
+/* Votes so far against the votes needed. */
+.vote-bar { display: block; height: 0.45rem; margin-top: 0.3rem; border-radius: 999px; overflow: hidden; background: var(--color-sunken); border: 1px solid var(--color-line); }
+.vote-bar > span { display: block; height: 100%; background: var(--color-accent); transition: width 0.5s ease-out; }
+.vote-bar-full > span { background: var(--color-team-evil); }
+
+/* ---- The welcome screen ---- */
+/* Behind the 3D (and instead of it, on devices that can't draw it): candlelight in the dark. */
+.entry-bg { background: radial-gradient(ellipse 50% 45% at 65% 55%, #3a2414 0%, #0b0809 70%); }
+/* The Storyteller's slider: a strip of tabs, one panel, and the circle. */
+.side-layout { display: grid; gap: 1rem; align-items: start; }
+.side-rail { display: flex; gap: 0.25rem; overflow-x: auto; }
+.side-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; min-width: 4.25rem; min-height: 3.5rem; padding: 0.25rem;
+  border: 1px solid transparent; border-radius: 0.6rem; font-size: 0.75rem; font-weight: 700; color: var(--color-fg-muted); transition: background-color 0.15s, color 0.15s;
+}
+.side-tab:hover { background: var(--color-raised); color: var(--color-fg); }
+.side-tab.is-main { color: var(--color-accent); }
+.side-tab.is-open { background: var(--color-panel); border-color: var(--color-accent); color: var(--color-fg); }
+.side-panel { min-width: 0; animation: side-in 0.25s ease-out; }
+@keyframes side-in { from { transform: translateX(1.5rem); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .side-panel { animation: none; } }
+@media (max-width: 1023px) {
+  .side-rail { order: -1; } /* above the circle */
+  /* Over the circle, from the right edge. */
+  .side-panel:not([hidden]) { position: fixed; inset: 0 0 0 auto; z-index: 30; width: min(28rem, 100vw); overflow-y: auto; padding: 0.75rem; background: var(--color-page); border-left: 1px solid var(--color-line); box-shadow: 0 0 60px #000; }
+}
+@media (min-width: 1024px) {
+  .side-layout { grid-template-columns: minmax(0, 1fr) auto; }
+  .side-layout:has(> .side-panel:not([hidden])) { grid-template-columns: minmax(0, 1fr) 24rem auto; }
+  .side-layout:has(> .side-panel.is-wide:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; }
+  .side-rail { flex-direction: column; position: sticky; top: 1rem; }
+  .side-panel { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+}
+/* The table fades in, finished; until then the glow above stands in for it. */
+.entry-scene { opacity: 0; transition: opacity 1.2s ease-out; }
+.entry-scene.is-ready { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .entry-scene { transition: none; } }
+.entry-vignette { background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.65)); }
+
+.entry-title { white-space: nowrap; color: #e8dac0; text-shadow: 0 0 24px rgb(212 165 95 / 0.25), 0 2px 0 #000; }
+.entry-letter { display: inline-block; opacity: 0; animation: entry-letter 1.1s ease-out forwards; }
+@keyframes entry-letter {
+  from { opacity: 0; transform: translateY(0.25em); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .entry-letter { opacity: 1; animation: none; } }
+
+.entry-mood { text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+.entry-chip {
+  min-height: 2.25rem; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.875rem; color: var(--color-fg);
+  background: rgb(12 9 13 / 0.65); border: 1px solid var(--color-line); backdrop-filter: blur(3px);
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.entry-chip:hover { border-color: var(--color-accent); }
+.entry-chip[aria-pressed="true"] {
+  border-color: var(--color-accent); background: rgb(227 180 108 / 0.18); box-shadow: 0 0 14px rgb(227 180 108 / 0.3);
+}
+
+/* The paths as cards (phones, and devices without 3D). */
+.entry-card {
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center;
+  padding: 1.5rem; border-radius: 1rem;
+  background: linear-gradient(180deg, rgb(27 20 24 / 0.85), rgb(12 9 13 / 0.92));
+  border: 1px solid var(--color-line);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), 0 20px 50px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(227 180 108 / 0.15);
+  backdrop-filter: blur(3px);
+}
+.entry-plaque {
+  padding: 0.55rem 1.2rem; border-radius: 0.6rem; font-size: 1.25rem;
+  color: #f3e6cf; background: linear-gradient(180deg, #2b2338, #1b1626);
+  border: 1px solid #6d5a8a; box-shadow: 0 0 18px rgb(140 120 200 / 0.35);
+}
+.entry-button { display: flex; align-items: center; width: 100%; justify-content: center; text-align: center; box-shadow: 0 0 22px rgb(227 180 108 / 0.35); }
+.entry-input {
+  width: 100%; min-height: 3rem; border-radius: 0.6rem; padding: 0 0.9rem; text-align: center; letter-spacing: 0.2em;
+  font-family: var(--font-display); font-size: 1.15rem; color: var(--color-fg);
+  background: rgb(12 9 13 / 0.8); border: 1px solid var(--color-line);
+}
+
+/* The page beside the scene: words on the left (centred on narrow screens), like a book's title page. */
+.entry-hero {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; text-align: center;
+  min-height: 100vh; max-width: 40rem; margin: 0 auto; padding: 5rem 1.25rem 2.5rem;
+}
+@media (min-width: 900px) {
+  .entry-hero { align-items: flex-start; text-align: left; margin: 0 0 0 clamp(2rem, 7vw, 7rem); max-width: 34rem; }
+  .entry-hero .entry-games { justify-content: flex-start; }
+}
+.entry-shade { background: linear-gradient(90deg, rgb(8 6 7 / 0.85) 0%, rgb(8 6 7 / 0.55) 30%, transparent 55%); }
+@media (max-width: 899px) { .entry-shade { background: radial-gradient(ellipse 80% 55% at 50% 45%, rgb(8 6 7 / 0.7), transparent 75%); } }
+.entry-eyebrow { font-size: 0.75rem; letter-spacing: clamp(0.15em, 0.8vw, 0.35em); text-transform: uppercase; color: var(--color-accent); text-shadow: 0 1px 3px #000; }
+.entry-subtitle { font-family: var(--font-display); font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.5rem); color: #e8dcc4; text-shadow: 0 1px 4px #000; }
+.entry-cta { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; box-shadow: 0 0 22px rgb(227 180 108 / 0.35); }
+.entry-outline {
+  display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; border-radius: 0.6rem;
+  font-family: var(--font-display); font-weight: 700; color: var(--color-accent);
+  background: rgb(12 9 13 / 0.55); border: 1px solid var(--color-accent); backdrop-filter: blur(3px);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.entry-outline:hover, .entry-outline:focus-visible, .entry-outline.is-hover { background: rgb(227 180 108 / 0.14); box-shadow: 0 0 22px rgb(227 180 108 / 0.35); }
+.entry-cta.is-hover { box-shadow: 0 0 32px rgb(227 180 108 / 0.7); }
+.entry-games { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.entry-games li {
+  padding: 0.35rem 0.8rem; border-radius: 0.5rem; font-size: 0.85rem; color: #e8dcc4;
+  background: rgb(12 9 13 / 0.6); border: 1px solid rgb(227 180 108 / 0.25);
+}
+
+/* The sound switch, top right. */
+.entry-topbar { position: absolute; top: 1rem; right: 1rem; z-index: 25; display: flex; gap: 0.5rem; align-items: flex-start; }
+
+/* Gold corner brackets framing the page. */
+.entry-corner { position: absolute; z-index: 5; width: 3.5rem; height: 3.5rem; pointer-events: none; border: 0 solid rgb(200 154 72 / 0.55); }
+.entry-corner::after { content: ""; position: absolute; width: 0.45rem; height: 0.45rem; background: rgb(200 154 72 / 0.7); transform: rotate(45deg); }
+.entry-corner-tl { top: 0.75rem; left: 0.75rem; border-top-width: 1px; border-left-width: 1px; }
+.entry-corner-tr { top: 0.75rem; right: 0.75rem; border-top-width: 1px; border-right-width: 1px; }
+.entry-corner-bl { bottom: 0.75rem; left: 0.75rem; border-bottom-width: 1px; border-left-width: 1px; }
+.entry-corner-br { bottom: 0.75rem; right: 0.75rem; border-bottom-width: 1px; border-right-width: 1px; }
+.entry-corner-tl::after { top: -0.25rem; left: -0.25rem; }
+.entry-corner-tr::after { top: -0.25rem; right: -0.25rem; }
+.entry-corner-bl::after { bottom: -0.25rem; left: -0.25rem; }
+.entry-corner-br::after { bottom: -0.25rem; right: -0.25rem; }
+
+/* A player's guesses about the others (only on their own device). */
+.guess-row { width: 100%; padding: 0.4rem 0.75rem; text-align: left; border-left: 3px solid var(--color-accent); border-radius: 0.25rem; }
+.guess-row:hover { background: var(--color-raised); }
+.guess-good { border-color: var(--color-team-good); }
+.guess-evil { border-color: var(--color-team-evil); }

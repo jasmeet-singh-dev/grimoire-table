@@ -1,0 +1,288 @@
+{
+  "name": "Werewolf (Cupid & Nurse)",
+  "voting": "plurality",
+  "deathsAt": "dawn",
+  "ghostVotes": false,
+  "introduction": [
+    "\"You're in this village in which some people are Werewolves. Every 'night' you close your eyes. The people who are Werewolves open their eyes and secretly pick someone to bite. Everyone opens their eyes and I tell you who died.\"",
+    "\"Then the Villagers have to figure out who amongst them is actually a Werewolf. You debate for a while, then on the count of three everyone points at who they think should be lynched.\"",
+    "\"Whoever has the most fingers pointed at them gets lynched. Of course, the Villagers can end up lynching innocents instead of Werewolves. Whatever happens, you close your eyes again and the Werewolves pick another victim. The Werewolves want to kill all the Villagers before the Villagers can lynch them.\"",
+    "\"Don't worry too much if you don't understand what your card says: I'll explain what each card does as we go along. Because of that, the first night takes a long time, so I'll let you take a break and open your eyes as often as I can.\"",
+    "\"BE CAREFUL about accidentally giving away who you are. Even though people have their eyes closed, they're listening for signs that you're squirming around, or even suddenly silent, when I call you.\""
+  ],
+  "teams": [
+    {
+      "id": "villagers",
+      "label": "Villagers",
+      "alignment": "good"
+    },
+    {
+      "id": "werewolves",
+      "label": "Werewolves",
+      "alignment": "evil"
+    },
+    {
+      "id": "solo",
+      "label": "Solo",
+      "alignment": "other"
+    }
+  ],
+  "steps": [
+    {
+      "id": "nightfall",
+      "name": "Nightfall",
+      "firstNight": 0,
+      "otherNight": 0,
+      "firstNightReminder": [
+        "\"Night is falling in the village. Everyone is going to sleep. Shut your eyes and don't peek.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "otherNightReminder": [
+        "\"Night is falling in the village. Everyone is going to sleep. Shut your eyes and don't peek.\"",
+        "Make sure everyone has their eyes shut."
+      ]
+    },
+    {
+      "id": "morning",
+      "name": "Morning",
+      "firstNight": 100,
+      "otherNight": 100,
+      "firstNightReminder": [
+        "\"OK, morning arrives, and everyone wakes up. Everyone, except ...\"",
+        "Feel free to embellish the narrative with a weather report and maybe a description of the body.",
+        "\"Villagers, it is your job to discover who has murdered poor ... and take revenge. You have until nightfall to choose someone to lynch.\""
+      ],
+      "otherNightReminder": [
+        "\"OK, morning arrives, and everyone wakes up. Everyone, except ...\"",
+        "Feel free to embellish the narrative with a weather report and maybe a description of the body.",
+        "\"Villagers, it is your job to discover who has murdered poor ... and take revenge. You have until nightfall to choose someone to lynch.\""
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "villager",
+      "name": "Villager",
+      "team": "villagers",
+      "ability": "No special power. Find the Werewolves and lynch them.",
+      "multiple": true
+    },
+    {
+      "id": "cupid",
+      "name": "Cupid",
+      "team": "villagers",
+      "ability": "On the first night, choose two players to be Lovers.",
+      "reminders": [
+        "Lover"
+      ],
+      "nightTargets": 2,
+      "firstNight": 10,
+      "firstNightReminder": [
+        "\"Cupid, open your eyes and select two people you want to be lovers.\"",
+        "Mark both players \"Lover\".",
+        "\"Cupid, close your eyes.\"",
+        "\"Now I will go around and tap the lovers. Both will open their eyes and show each other their identity: thumbs up = villager, thumbs down = werewolf.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "targetToken": {
+        "label": "Lover",
+        "until": "never"
+      }
+    },
+    {
+      "id": "defender",
+      "name": "Defender",
+      "team": "villagers",
+      "ability": "Each night, choose a villager to defend from the Werewolves. You can't defend the same person two nights in a row.",
+      "reminders": [
+        "Defended",
+        "Defended last night"
+      ],
+      "nightTargets": 1,
+      "protects": "killers",
+      "firstNight": 20,
+      "otherNight": 20,
+      "firstNightReminder": [
+        "\"Defender, open your eyes.\"",
+        "\"Defender, choose one villager to defend tonight. Remember, you can't defend the same person you defended last night.\"",
+        "The Defender chooses who to defend from the werewolves. Mark them \"Defended\".",
+        "\"Defender, close your eyes.\""
+      ],
+      "otherNightReminder": [
+        "\"Defender, open your eyes.\"",
+        "\"Defender, choose one villager to defend tonight. Remember, you can't defend the same person you defended last night.\"",
+        "Check the \"Defended last night\" reminder, then mark the new choice \"Defended\".",
+        "\"Defender, close your eyes.\""
+      ],
+      "targetToken": {
+        "label": "Protected",
+        "until": "dawn"
+      }
+    },
+    {
+      "id": "werewolf",
+      "name": "Werewolf",
+      "team": "werewolves",
+      "ability": "Each night, wake with the other Werewolves and pick a victim.",
+      "reminders": [
+        "Victim"
+      ],
+      "multiple": true,
+      "nightTargets": 1,
+      "kills": true,
+      "firstNight": 30,
+      "otherNight": 30,
+      "firstNightReminder": [
+        "\"Werewolves, open your eyes.\"",
+        "\"Werewolves, make sure you know who the other werewolves are.\"",
+        "\"Werewolves, pick someone to be tonight's victim.\"",
+        "Make sure you know who the victim is, by pointing and getting confirmation. Mark them \"Victim\".",
+        "\"Werewolves, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "otherNightReminder": [
+        "\"Werewolves, open your eyes.\"",
+        "\"Werewolves, pick someone to be tonight's victim.\"",
+        "Make sure you know who the victim is, by pointing and getting confirmation. Mark them \"Victim\".",
+        "\"Werewolves, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "targetToken": {
+        "label": "Victim",
+        "until": "dawn"
+      }
+    },
+    {
+      "id": "nurse",
+      "name": "Nurse",
+      "team": "villagers",
+      "ability": "Once per game, after seeing the Werewolves' victim, you may save them.",
+      "reminders": [
+        "Saved",
+        "Save used"
+      ],
+      "saves": true,
+      "saveLimit": 1,
+      "firstNight": 40,
+      "otherNight": 40,
+      "firstNightReminder": [
+        "\"Nurse, open your eyes.\"",
+        "\"Nurse, I will show you who was killed tonight.\"",
+        "\"Remember you can do this only once throughout the game.\"",
+        "\"Do you want to save the victim?\"",
+        "Make sure you know who they are pointing at, then nod and give a thumbs up, or shake your head and give a thumbs down.",
+        "\"Nurse, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "otherNightReminder": [
+        "Skip if the Nurse has used their save (but still call them, so nobody can tell).",
+        "\"Nurse, open your eyes.\"",
+        "\"Nurse, I will show you who was killed tonight.\"",
+        "\"Remember you can do this only once throughout the game.\"",
+        "\"Do you want to save the victim?\"",
+        "Make sure you know who they are pointing at, then nod and give a thumbs up, or shake your head and give a thumbs down.",
+        "\"Nurse, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "usedLabels": {
+        "save": "Save used"
+      }
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "team": "villagers",
+      "ability": "You have a life potion (save the victim) and a death potion (kill a player). Each can be used once per game.",
+      "reminders": [
+        "Healed",
+        "Poisoned",
+        "Life potion used",
+        "Death potion used"
+      ],
+      "nightTargets": 1,
+      "kills": true,
+      "saves": true,
+      "saveLimit": 1,
+      "killLimit": 1,
+      "firstNight": 50,
+      "otherNight": 50,
+      "firstNightReminder": [
+        "\"Witch, open your eyes.\"",
+        "\"Remember you can use each of your potions only once in a game.\"",
+        "\"Witch, I will show you who was killed tonight.\"",
+        "\"Do you want to save the victim with your life potion?\"",
+        "\"Witch, who do you want to kill with your death potion?\"",
+        "Make sure you know who they are pointing at, then nod and give a thumbs up, or shake your head and give a thumbs down.",
+        "\"Witch, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "otherNightReminder": [
+        "\"Witch, open your eyes.\"",
+        "\"Remember you can use each of your potions only once in a game.\"",
+        "\"Witch, I will show you who was killed tonight.\"",
+        "\"Do you want to save the victim with your life potion?\"",
+        "\"Witch, who do you want to kill with your death potion?\"",
+        "Make sure you know who they are pointing at, then nod and give a thumbs up, or shake your head and give a thumbs down.",
+        "\"Witch, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "usedLabels": {
+        "save": "Heal used",
+        "kill": "Kill used"
+      }
+    },
+    {
+      "id": "seer",
+      "name": "Seer",
+      "team": "villagers",
+      "ability": "Each night, choose a player and learn whether they are a Werewolf.",
+      "reminders": [
+        "Seen"
+      ],
+      "nightTargets": 1,
+      "nightInfo": "is-evil",
+      "firstNight": 60,
+      "otherNight": 60,
+      "firstNightReminder": [
+        "\"Seer, open your eyes.\"",
+        "\"Seer, who would you like to know about?\"",
+        "Make sure you know who they are pointing at, then nod and give a thumbs up, or shake your head and give a thumbs down.",
+        "\"Seer, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "otherNightReminder": [
+        "\"Seer, open your eyes.\"",
+        "\"Seer, who would you like to know about?\"",
+        "Make sure you know who they are pointing at, then nod and give a thumbs up, or shake your head and give a thumbs down.",
+        "\"Seer, close your eyes.\"",
+        "Make sure everyone has their eyes shut."
+      ],
+      "targetToken": {
+        "label": "Seen",
+        "until": "never"
+      }
+    },
+    {
+      "id": "scapegoat",
+      "name": "Scapegoat",
+      "team": "villagers",
+      "ability": "If the day takes too long and the Villagers can't decide, the storyteller ends the day and the Scapegoat is lynched: \"Okay! This day is over. I'm killing the Scapegoat!\""
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "team": "villagers",
+      "ability": "When you die, choose a player to die with you.",
+      "reminders": [
+        "Shot"
+      ],
+      "onDeath": "shoot"
+    },
+    {
+      "id": "tanner",
+      "name": "Tanner",
+      "team": "solo",
+      "ability": "You win alone if you are lynched."
+    }
+  ]
+}
