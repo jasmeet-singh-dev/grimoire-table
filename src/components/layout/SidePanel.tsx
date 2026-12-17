@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { buttonClasses } from '../ui'
+import { X, type LucideIcon } from 'lucide-react'
 
 export interface SideTab {
   id: string
-  icon: string
+  icon: LucideIcon
   label: string
   content: ReactNode
   /** Stays loaded while another tab is open, so that nothing half-done in it is lost. */
@@ -22,8 +22,8 @@ function startsOpen(): boolean {
 }
 
 /**
- * The slider on the right: a strip of tabs that opens one panel at a time, and closes to leave the
- * whole screen to the circle. `main` is the tab of the phase: a new phase turns to it.
+ * The slider on the right: the panel and its tabs as one piece, one panel open at a time; closing it
+ * leaves the whole screen to the circle. `main` is the tab of the phase: a new phase turns to it.
  */
 export function SidePanel({ tabs, main, children }: { tabs: SideTab[]; main: string; children: ReactNode }) {
   const [open, setOpen] = useState(startsOpen)
@@ -50,25 +50,31 @@ export function SidePanel({ tabs, main, children }: { tabs: SideTab[]; main: str
   return (
     <div className="side-layout">
       <div className="min-w-0 space-y-4">{children}</div>
-      <aside id="side-panel" aria-label="Game tools" hidden={!open} className={`side-panel ${current.wide ? 'is-wide' : ''}`}>
-        <div className="sticky top-0 z-10 flex justify-end bg-page/90 pb-2">
-          <button type="button" onClick={() => setOpen(false)} className={`${buttonClasses} min-h-9 text-sm`}>Hide panel<span aria-hidden="true"> ✕</span></button>
-        </div>
-        {tabs.filter((t) => t.keep || (open && t.id === current.id)).map((t) => (
-          <div key={t.id} hidden={t.id !== current.id} className="space-y-4">{t.content}</div>
-        ))}
-      </aside>
-      <nav aria-label="Panels" className="side-rail">
-        {tabs.map((t) => {
-          const active = open && t.id === current.id
-          return (
-            <button key={t.id} type="button" aria-expanded={active} aria-controls="side-panel" onClick={() => { setOpen(!active); setChosen(t.id) }}
-              className={`side-tab ${active ? 'is-open' : ''} ${t.id === main ? 'is-main' : ''}`}>
-              <span aria-hidden="true" className="text-lg leading-none">{t.icon}</span>{' '}<span>{t.label}</span>
+      <div className="side-dock">
+        <aside id="side-panel" aria-label="Game tools" hidden={!open} className={`side-panel ${current.wide ? 'is-wide' : ''}`}>
+          <div className="side-panel-head">
+            <button type="button" onClick={() => setOpen(false)} className="side-close" aria-label="Hide panel" title="Hide panel">
+              <X size={18} aria-hidden="true" />
             </button>
-          )
-        })}
-      </nav>
+          </div>
+          {tabs.filter((t) => t.keep || (open && t.id === current.id)).map((t) => (
+            <div key={t.id} hidden={t.id !== current.id} className="space-y-4">{t.content}</div>
+          ))}
+        </aside>
+        <nav aria-label="Panels" className="side-rail">
+          {tabs.map((t) => {
+            const active = open && t.id === current.id
+            const Icon = t.icon
+            return (
+              <button key={t.id} type="button" aria-expanded={active} aria-controls="side-panel" title={active ? 'Hide panel' : t.label} onClick={() => { setOpen(!active); setChosen(t.id) }}
+                className={`side-tab ${active ? 'is-open' : ''} ${t.id === main ? 'is-main' : ''}`}>
+                <Icon size={20} aria-hidden="true" />
+                <span>{t.label}</span>
+              </button>
+            )
+          })}
+        </nav>
+      </div>
     </div>
   )
 }

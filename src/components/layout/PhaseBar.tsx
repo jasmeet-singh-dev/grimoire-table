@@ -1,10 +1,11 @@
+import { ChevronLeft, Moon, Settings, Sun } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { nextPhase, phaseLabel } from '../../game/phase'
 import { votesNeeded } from '../../game/voting'
 import { findScript, useGameStore } from '../../store/gameStore'
 import { askNewGame } from '../../game/newGame'
 import { ReportView } from '../panels/ReportView'
-import { buttonClasses, primaryButtonClasses } from '../ui'
+import { iconClasses, buttonClasses, primaryButtonClasses } from '../ui'
 
 /** Shows Setup / Night N / Day N and moves the game forward or back. */
 export function PhaseBar() {
@@ -18,7 +19,7 @@ export function PhaseBar() {
   const closeReport = useCallback(() => setReporting(false), [])
 
   const alive = players.filter((p) => !p.dead).length
-  const icon = phase.kind === 'night' ? '☾' : phase.kind === 'day' ? '☀' : '⚙'
+  const Icon = phase.kind === 'night' ? Moon : phase.kind === 'day' ? Sun : Settings
   const detail =
     phase.kind === 'setup'
       ? 'Seat everyone and hand out characters'
@@ -36,14 +37,14 @@ export function PhaseBar() {
         aria-hidden="true"
         className={`text-3xl ${phase.kind === 'night' ? 'text-team-good' : phase.kind === 'day' ? 'text-accent' : 'text-fg-muted'}`}
       >
-        {icon}
+        <Icon size={30} strokeWidth={1.75} />
       </span>
       <div className="mr-2" aria-live="polite">
         <p className="text-xl font-bold leading-tight">{phaseLabel(phase)}</p>
         <p className="text-sm text-fg-muted">{detail}</p>
       </div>
       <button type="button" onClick={goBackPhase} disabled={phase.kind === 'setup'} className={buttonClasses}>
-        <span aria-hidden="true">◀ </span>Back
+        <ChevronLeft className={iconClasses} aria-hidden="true" /> Back
       </button>
       <button type="button" onClick={advancePhase} className={primaryButtonClasses}>
         {phase.kind === 'setup' ? 'Start the first night' : `Start ${phaseLabel(nextPhase(phase))}`}

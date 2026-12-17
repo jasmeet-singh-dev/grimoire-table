@@ -11,7 +11,7 @@ import { TownSky } from '../../src/player/TownSky'
 
 const seat = (n: number, name: string, over = {}) => ({ seat: n, name, dead: false, ghostVote: false, ...over })
 const state = (over: Partial<PublicState> = {}): PublicState => ({
-  scriptName: 'Village of Ash', phase: 'Day 2', isNight: false, alive: 4, votesNeeded: 2, nominations: [], onTheBlock: null, executedToday: null, characters: [],
+  scriptName: 'Village of Ash', phase: 'Day 2', isNight: false, alive: 4, votesNeeded: 2, nominations: [], onTheBlock: null, executedToday: null, characters: [], ending: null,
   seats: [seat(1, 'Ana'), seat(2, 'Bilal', { dead: true, ghostVote: true }), seat(3, 'Chloe'), seat(4, 'Dev'), seat(5, 'Eshan')], ...over,
 })
 

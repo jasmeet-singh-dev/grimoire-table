@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { BookOpen, Eye, EyeOff, Moon, Package, Quote, ScrollText, Search, Settings, Sparkles, Sun, Users, VenetianMask } from 'lucide-react'
 import { AdvisorPanel } from '../components/panels/AdvisorPanel'
 import { BagPanel } from '../components/panels/BagPanel'
 import { BluffsPanel } from '../components/panels/BluffsPanel'
@@ -16,7 +17,7 @@ import { DayTimer } from '../components/layout/DayTimer'
 import { PhaseBar } from '../components/layout/PhaseBar'
 import { ScriptSheet } from '../components/panels/ScriptSheet'
 import { HistoryView } from '../components/panels/HistoryView'
-import { buttonClasses, cardClasses } from '../components/ui'
+import { iconClasses, buttonClasses, cardClasses } from '../components/ui'
 import { SidePanel, type SideTab } from '../components/layout/SidePanel'
 import { isClocktower } from '../game/setup'
 import { findScript, useGameStore } from '../store/gameStore'
@@ -54,23 +55,23 @@ function App() {
     ...(phase.kind === 'setup'
       ? [
           // Keyed so old suggestions disappear when the script or player count changes.
-          { id: 'advisor', icon: '✦', label: 'Advisor', keep: true, content: <AdvisorPanel key={`${script.id}-${playerCount}`} script={script} /> },
-          { id: 'bag', icon: '◉', label: 'Bag', keep: true, content: <BagPanel script={script} /> },
-          { id: 'opening', icon: '❝', label: 'Opening', keep: true, content: <OpeningPanel key={script.id} script={script} /> },
+          { id: 'advisor', icon: Sparkles, label: 'Advisor', keep: true, content: <AdvisorPanel key={`${script.id}-${playerCount}`} script={script} /> },
+          { id: 'bag', icon: Package, label: 'Bag', keep: true, content: <BagPanel script={script} /> },
+          { id: 'opening', icon: Quote, label: 'Opening', keep: true, content: <OpeningPanel key={script.id} script={script} /> },
         ]
       : phase.kind === 'night'
-        ? [{ id: 'night', icon: '☾', label: 'Night', keep: true, content: <NightPanel key={`night-${phase.number}`} script={script} night={phase.number} /> }]
-        : [{ id: 'day', icon: '☀', label: 'Day', keep: true, content: <DayPanel day={phase.number} /> }]),
-    ...(isClocktower(script) ? [{ id: 'bluffs', icon: '◐', label: 'Bluffs', keep: true, content: <BluffsPanel script={script} /> }] : []),
-    ...(phase.kind !== 'setup' && phase.number > 1 ? [{ id: 'log', icon: '≡', label: 'Log', keep: true, content: <GameLog beforeDay={logBefore} /> }] : []),
-    { id: 'script', icon: '☰', label: 'Script', wide: true, content: <ScriptSheet script={script} /> },
+        ? [{ id: 'night', icon: Moon, label: 'Night', keep: true, content: <NightPanel key={`night-${phase.number}`} script={script} night={phase.number} /> }]
+        : [{ id: 'day', icon: Sun, label: 'Day', keep: true, content: <DayPanel day={phase.number} /> }]),
+    ...(isClocktower(script) ? [{ id: 'bluffs', icon: VenetianMask, label: 'Bluffs', keep: true, content: <BluffsPanel script={script} /> }] : []),
+    ...(phase.kind !== 'setup' && phase.number > 1 ? [{ id: 'log', icon: ScrollText, label: 'Log', keep: true, content: <GameLog beforeDay={logBefore} /> }] : []),
+    { id: 'script', icon: BookOpen, label: 'Script', wide: true, content: <ScriptSheet script={script} /> },
     {
-      id: 'tools', icon: '⚙', label: 'Tools', content: (
+      id: 'tools', icon: Settings, label: 'Tools', content: (
         <section aria-label="Tools" className={`${cardClasses} space-y-4`}>
           <h2 className="text-xl font-bold">Tools</h2>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => setShowing(true)} title="Just the circle, with every character and reminder token: for the Spy, or any player who sees the grimoire" className={`${buttonClasses} text-sm`}>
-              🔍 Show the grimoire to a player
+              <Search className={iconClasses} aria-hidden="true" /> Show the grimoire to a player
             </button>
             <button type="button" onClick={() => setShowHistory(true)} className={`${buttonClasses} text-sm`}>History & backup</button>
           </div>
@@ -94,10 +95,10 @@ function App() {
             title="Hide or show the grimoire (H)"
             className={`${buttonClasses} min-h-9 text-sm`}
           >
-            {hidden ? '👁 Show' : '🙈 Hide'}
+            {hidden ? <><Eye className={iconClasses} aria-hidden="true" /> Show</> : <><EyeOff className={iconClasses} aria-hidden="true" /> Hide</>}
           </button>
           <button type="button" onClick={() => setShowPlayers(true)} title="Host this game on players' phones" className={`${buttonClasses} min-h-9 text-sm`}>
-            👥 Players{hosting ? ` · ${joined}` : ''}
+            <Users className={iconClasses} aria-hidden="true" /> Players{hosting ? ` · ${joined}` : ''}
             {waiting > 0 && <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-sunken">{waiting} waiting</span>}
           </button>
         </div>

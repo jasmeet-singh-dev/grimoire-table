@@ -4,10 +4,11 @@ import { createPortal } from 'react-dom'
 import { useDialogFocus } from '../../hooks/useDialogFocus'
 import { displayName } from '../../game/players'
 import { useHostStore } from '../../net/hostStore'
-import { joinLink, joinPage, siteForPlayers } from '../../net/links'
+import { TriangleAlert } from 'lucide-react'
+import { joinLink, joinPage, siteForPlayers, type Unreachable } from '../../net/links'
 import { copyText } from '../../utils/copyText'
 import { useGameStore } from '../../store/gameStore'
-import { buttonClasses, fieldClasses, primaryButtonClasses } from '../ui'
+import { buttonClasses, fieldClasses, iconClasses, primaryButtonClasses } from '../ui'
 
 /** On a website, rather than from the Storyteller's own computer. */
 const ONLINE = location.protocol === 'https:'
@@ -21,9 +22,14 @@ export function PlayersPanel({ onClose }: { onClose: () => void }) {
   const taken = (name: string) => inGame.some((p) => p.name.toLowerCase() === name.toLowerCase())
   const gamePlayers = useGameStore((s) => s.players)
   const [site, setSite] = useState<string | null>(location.origin) // null: no address players can reach
+  const [why, setWhy] = useState<Unreachable>('no-server')
   useEffect(() => {
     let closed = false
-    void siteForPlayers().then((s) => { if (!closed) setSite(s) })
+    void siteForPlayers().then((s) => {
+      if (closed) return
+      setSite(s.site)
+      if (s.site === null) setWhy(s.why)
+    })
     return () => { closed = true }
   }, [])
   const link = room ? joinLink(room, site ?? undefined) : ''
@@ -64,7 +70,16 @@ export function PlayersPanel({ onClose }: { onClose: () => void }) {
                     {copied === '' && <span role="status">This browser won't copy: hold or right-click the link instead.</span>}
                   </p>
                 )}
-                {room && site === null && <p className="text-sm text-fg-muted">This address works only on this computer. Phones need it to be on a home Wi-Fi with the game server running (npm run play), or use the hosted site.</p>}
+                {room && site === null && (
+                  <p role="alert" className="rounded-lg border border-team-evil/60 bg-team-evil/10 p-3 text-sm">
+                    <TriangleAlert aria-hidden="true" className={`${iconClasses} text-team-evil`} />{' '}
+                    {why === 'public'
+                      ? "Phones can't reach this laptop on this Wi-Fi: networks like eduroam or a university's keep devices apart. Turn on your phone's hotspot, join it with this laptop, restart npm run play and open this page again; or use the hosted site."
+                      : why === 'none'
+                        ? "This laptop isn't on a network. Join a home Wi-Fi or your phone's hotspot, restart npm run play and open this page again; or use the hosted site."
+                        : 'This address works only on this computer. For phones, run npm run play on a home Wi-Fi or a hotspot and open the address it prints; or use the hosted site.'}
+                  </p>
+                )}
                 <p className="text-sm text-fg-muted">
                   {status === 'open' ? 'Connected to the game server.' : status === 'connecting' ? 'Connecting to the game server…' : ONLINE ? 'Not connected: trying again. (This works only where the site runs with its game rooms.)' : 'Not connected: is the game server running (npm run play)?'}
                 </p>

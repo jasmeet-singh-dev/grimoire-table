@@ -50,7 +50,7 @@ it('turns to the new phase, unless it is closed', () => {
   show()
   act(() => s().advancePhase())
   expect(title()).toMatch(/First night/i)
-  press(/Hide panel/)
+  act(() => document.querySelector<HTMLButtonElement>('[aria-label="Hide panel"]')!.click())
   act(() => s().advancePhase())
   expect(panel().hidden).toBe(true)
   press(/Day$/)

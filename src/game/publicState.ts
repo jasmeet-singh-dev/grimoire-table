@@ -2,9 +2,11 @@ import type { Phase } from './phase'
 import { phaseLabel } from './phase'
 import { countedVoters, onTheBlock, votesNeeded, type Nomination } from './voting'
 import type { Player, Script } from '../types'
+import { playerAlignment } from './alignment'
 
 // What everyone at the table may know, and nothing else: the game server sends this to the
-// players' phones. No character, alignment, reminder token or night pick is ever in it.
+// players' phones. No character, alignment, reminder token or night pick is in it, until the
+// Storyteller says who has won: then everyone may see who was who (`ending`).
 
 export interface PublicSeat {
   seat: number
@@ -30,6 +32,22 @@ export interface PublicState {
   onTheBlock: string | null // who would be executed now
   executedToday: string | null
   characters: { name: string; team: string; ability?: string }[] // the script sheet
+  /** Once the Storyteller has said who won: the result, and who was who. */
+  ending: Ending | null
+}
+
+export interface Ending {
+  winner: 'good' | 'evil'
+  title: string // "The Werewolves win!"
+  seats: { seat: number; name: string; character: string; side: 'good' | 'evil' | 'other' }[]
+}
+
+/** "The Werewolves win!" when one team is that side, else "Good wins!" / "Evil wins!". */
+function winTitle(script: Script, winner: 'good' | 'evil'): string {
+  const teams = script.teams.filter((t) => t.alignment === winner)
+  if (teams.length !== 1) return winner === 'good' ? 'Good wins!' : 'Evil wins!'
+  const label = teams[0].label
+  return `The ${label} ${/s$/i.test(label) ? 'win' : 'wins'}!` // (the Werewolves win, the Town wins)
 }
 
 export function publicState(input: {
@@ -38,6 +56,7 @@ export function publicState(input: {
   phase: Phase
   nominations: Nomination[]
   executions: { day: number; playerId: string | null }[]
+  winner?: 'good' | 'evil' | null
 }): PublicState {
   const { script, players, phase } = input
   const name = (id: string | null | undefined) => {
@@ -62,5 +81,17 @@ export function publicState(input: {
     onTheBlock: block?.nomineeId ? name(block.nomineeId) : null,
     executedToday: executed ? (executed.playerId ? name(executed.playerId) : 'nobody') : null,
     characters: script.roles.map((r) => ({ name: r.name, team: teamLabel(r.teamId), ...(r.ability && { ability: r.ability }) })),
+    ending: input.winner
+      ? {
+          winner: input.winner,
+          title: winTitle(script, input.winner),
+          seats: players.map((p, i) => ({
+            seat: i + 1,
+            name: p.name || `Player ${i + 1}`,
+            character: script.roles.find((r) => r.id === p.roleId)?.name ?? '',
+            side: playerAlignment(p, script) ?? 'other',
+          })),
+        }
+      : null,
   }
 }

@@ -1,8 +1,9 @@
 import type { PublicState } from '../game/publicState'
 
 // The sky and the village at the top of a player's screen: moon and stars by night, a low sun by
-// day. Both are always there, so that nightfall can be seen: the sun sets behind the village, the sky darkens, the
-// moon comes up (and the other way round at dawn). One house for each seat: its window goes dark when that player dies. Decoration only.
+// day. Both are always there, so nightfall can be seen: the sun sets behind the village, the sky
+// darkens, the moon comes up (and back at dawn). One house per seat: its window goes dark when that
+// player dies. Decoration only.
 
 // Width, wall height and roof height of a house: a few kinds, taken in turn.
 const HOUSES = [[52, 40, 24], [40, 54, 20], [58, 34, 30], [44, 46, 34], [50, 38, 18], [38, 60, 26], [56, 44, 28]] as const

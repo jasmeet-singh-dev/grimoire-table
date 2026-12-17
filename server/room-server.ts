@@ -81,9 +81,13 @@ export const server = createServer((req, res) => {
     return
   }
   if (path === '/api/address') {
-    // For the invite link, when the Storyteller opened the page as "localhost".
-    const ip = lanAddresses().find(isLocal) // (never a public one)
-    res.writeHead(200, { ...SECURITY, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify({ address: ip ? `http://${ip}:${req.socket.localPort}` : null }))
+    // For the invite link, when the Storyteller opened the page as "localhost". Never a public
+    // address; without a home one, `why` says what the network is: 'public' (a university or
+    // eduroam Wi-Fi, which keeps devices apart) or 'none' (no network).
+    const all = lanAddresses()
+    const ip = all.find(isLocal)
+    const answer = ip ? { address: `http://${ip}:${req.socket.localPort}` } : { address: null, why: all.length ? 'public' : 'none' }
+    res.writeHead(200, { ...SECURITY, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(answer))
     return
   }
   if (path === null || path.includes('\0')) {
@@ -116,7 +120,9 @@ sockets.on('connection', (ws: WebSocket, req) => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`\n  Grimoire game server is running.\n`)
   console.log(`  On this computer:   http://localhost:${PORT}`)
-  for (const ip of lanAddresses().filter(isLocal)) console.log(`  Players (same Wi-Fi): http://${ip}:${PORT}`)
+  const home = lanAddresses().filter(isLocal)
+  for (const ip of home) console.log(`  Players (same Wi-Fi): http://${ip}:${PORT}`)
+  if (!home.length) console.log(`\n  Phones can't reach this computer on this network: it has no home Wi-Fi address (a university\n  or eduroam Wi-Fi keeps devices apart). Turn on your phone's hotspot and join it with this\n  computer, then start again; or use the hosted site.`)
   const open = lanAddresses().filter((ip) => !isLocal(ip))
   if (open.length) console.log(`\n  Careful: this computer is also directly on the internet (${open.join(', ')}), so unless a firewall\n  stops them, strangers can open this page too. For players elsewhere, use the hosted site.`)
   console.log(`\n  Open it, choose "Open the Grimoire", then "Players" to host. Stop with Ctrl+C.\n`)

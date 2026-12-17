@@ -1,3 +1,4 @@
+import { EyeOff, MessagesSquare, Moon, PencilLine } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { TokenArt } from '../components/tokens/TokenArt'
 import { buttonClasses, cardClasses, fieldClasses, primaryButtonClasses } from '../components/ui'
@@ -140,7 +141,7 @@ export function PlayerApp() {
         >
           <label className="block">
             <span className="text-sm text-fg-muted">Session code</span>
-            <input value={room} onChange={(e) => setRoom(e.target.value.toUpperCase())} placeholder="EMBER-52-K7QM" autoComplete="off" spellCheck={false} autoCapitalize="characters" className={`${fieldClasses} w-full text-lg tracking-widest`} required />
+            <input value={room} onChange={(e) => setRoom(e.target.value.toUpperCase())} placeholder="From your Storyteller" autoComplete="off" spellCheck={false} autoCapitalize="characters" className={`${fieldClasses} w-full text-lg tracking-widest placeholder:tracking-normal placeholder:text-fg-muted/60`} required />
           </label>
           <label className="block">
             <span className="text-sm text-fg-muted">Your name (as the Storyteller knows you)</span>
@@ -164,6 +165,9 @@ export function PlayerApp() {
   const c = me.character
   const mySeat = pub?.seats.find((s) => s.seat === me.seat)
   const noted = pub?.seats.filter((s) => guesses[s.seat]) ?? []
+  const ending = pub?.ending ?? null
+  const mySide = ending?.seats.find((s) => s.seat === me.seat)?.side
+  const result = !ending || !mySide || mySide === 'other' ? null : mySide === ending.winner ? 'You won!' : 'You lost.'
   return (
     <main className="min-h-screen pb-10">
       <header className="town-header night-dark">
@@ -174,8 +178,17 @@ export function PlayerApp() {
         </p>
         <div className="town-title">
           <p className="text-xs uppercase tracking-[0.25em]">{pub?.scriptName ?? 'Waiting for the Storyteller'}</p>
-          <h1 className="text-4xl font-bold text-accent sm:text-5xl">{waiting ? 'At the door' : pub?.phase ?? 'Gathering'}</h1>
-          <p>{waiting ? 'The Storyteller will let you in.' : nowLine(pub, !!mySeat?.dead)}</p>
+          {ending ? (
+            <>
+              <h1 className={`text-4xl font-bold sm:text-5xl ${ending.winner === 'good' ? 'text-team-good' : 'text-team-evil'}`}>{ending.title}</h1>
+              <p className="text-lg font-bold">{result ?? 'The game is over.'}</p>
+            </>
+          ) : (
+            <>
+              <h1 className="text-4xl font-bold text-accent sm:text-5xl">{waiting ? 'At the door' : pub?.phase ?? 'Gathering'}</h1>
+              <p>{waiting ? 'The Storyteller will let you in.' : nowLine(pub, !!mySeat?.dead)}</p>
+            </>
+          )}
         </div>
       </header>
 
@@ -190,7 +203,21 @@ export function PlayerApp() {
               <p className="text-fg-muted">{waiting ? 'You found the game. Wait here until the Storyteller lets you in.' : me.seat ? 'Your character comes when the Storyteller hands them out.' : "You're in. The Storyteller will seat you."}</p>
             </div>
           )}
-          {mySeat?.dead && (
+          {ending && (
+            <div role="status" className={`town-ending ${ending.winner === 'good' ? 'is-good' : 'is-evil'}`}>
+              <h2 className="font-display text-2xl font-bold">Who was who</h2>
+              <ul className="town-reveal">
+                {ending.seats.map((s) => (
+                  <li key={s.seat} className={s.seat === me.seat ? 'is-me' : ''}>
+                    <span className="text-fg-muted">{s.seat}</span>
+                    <span className="font-bold">{s.name}</span>
+                    <span className={s.side === 'good' ? 'text-team-good' : s.side === 'evil' ? 'text-team-evil' : 'text-team-other'}>{s.character || '?'}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {!ending && mySeat?.dead && (
             <p className="town-death"><span aria-hidden="true">☠ </span>You are dead.{mySeat.ghostVote ? ' You still have one ghost vote: choose its moment.' : ''}</p>
           )}
         </section>
@@ -199,10 +226,10 @@ export function PlayerApp() {
           <section className={`${cardClasses} mt-5`}>
             <h2 className="text-xl font-bold">While you wait</h2>
             <ul className="town-tips">
-              <li><span aria-hidden="true">🤫</span>Your character shows up here. Keep your screen to yourself.</li>
-              <li><span aria-hidden="true">🌙</span>At night, close your eyes. The Storyteller wakes you if you're needed.</li>
-              <li><span aria-hidden="true">🗣️</span>By day, talk to everyone. Some of them are lying.</li>
-              <li><span aria-hidden="true">✎</span>Tap a player to note who you think they are. Only you see it.</li>
+              <li><EyeOff className="tip-icon" aria-hidden="true" />Your character shows up here. Keep your screen to yourself.</li>
+              <li><Moon className="tip-icon" aria-hidden="true" />At night, close your eyes. The Storyteller wakes you if you're needed.</li>
+              <li><MessagesSquare className="tip-icon" aria-hidden="true" />By day, talk to everyone. Some of them are lying.</li>
+              <li><PencilLine className="tip-icon" aria-hidden="true" />Tap a player to note who you think they are. Only you see it.</li>
             </ul>
           </section>
         )}

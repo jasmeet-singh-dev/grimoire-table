@@ -16,6 +16,7 @@ export function playerViews(input: {
   phase: Phase
   nominations: Nomination[]
   executions: { day: number; playerId: string | null }[]
+  winner?: 'good' | 'evil' | null
   seats: Record<string, string>
 }): { public: PublicState; private: Record<string, PrivateView> } {
   const { script, players, seats } = input

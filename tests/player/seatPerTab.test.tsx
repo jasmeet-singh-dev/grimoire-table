@@ -51,7 +51,7 @@ const inGame = () => {
   show()
   opened()
   tell({ t: 'joined', room: ROOM, playerId: 'p', playerKey: 'k1', admitted: true })
-  tell({ t: 'view', public: { scriptName: 'Village of Ash', phase: 'Day 1', isNight: false, alive: 5, votesNeeded: 3, nominations: [], onTheBlock: null, executedToday: null, characters: [], seats: [] }, me: { seat: 1, character: { name: 'Seer', team: 'Villagers', side: 'good' } } })
+  tell({ t: 'view', public: { scriptName: 'Village of Ash', phase: 'Day 1', isNight: false, alive: 5, votesNeeded: 3, nominations: [], onTheBlock: null, executedToday: null, characters: [], seats: [], ending: null }, me: { seat: 1, character: { name: 'Seer', team: 'Villagers', side: 'good' } } })
   expect(host.textContent).toContain('Village of Ash')
 }
 

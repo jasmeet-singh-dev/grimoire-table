@@ -1,8 +1,9 @@
+import { Shuffle } from 'lucide-react'
 import { playerAlignment } from '../../game/alignment'
 import { displayName } from '../../game/players'
 import { useGameStore } from '../../store/gameStore'
 import type { Script } from '../../types'
-import { buttonClasses, fieldClasses } from '../ui'
+import { iconClasses, buttonClasses, fieldClasses } from '../ui'
 
 /** Choose the red herring: a good player who registers as the Demon to the character that looks for one. */
 export function RedHerringPicker({ script, compact = false }: { script: Script; compact?: boolean }) {
@@ -40,7 +41,7 @@ export function RedHerringPicker({ script, compact = false }: { script: Script; 
           ))}
         </select>
         <button type="button" onClick={() => randomRedHerring()} disabled={good.length === 0} className={`${buttonClasses} text-sm`}>
-          ✦ Random
+          <Shuffle className={iconClasses} aria-hidden="true" /> Random
         </button>
       </div>
       {!compact && (

@@ -1,3 +1,4 @@
+import { Moon, Search, Sparkles, Sun } from 'lucide-react'
 import { useState } from 'react'
 import { hasNightOrder, tonightSteps, type TonightStep } from '../../game/night'
 import { displayName } from '../../game/players'
@@ -21,7 +22,7 @@ import { useHostStore } from '../../net/hostStore'
 import { GrimoireView } from '../layout/GrimoireView'
 import { seesGrimoire } from '../../game/grimoireView'
 import { TokenArt } from '../tokens/TokenArt'
-import { buttonClasses, cardClasses, fieldClasses, sectionLabelClasses } from '../ui'
+import { iconClasses, buttonClasses, cardClasses, fieldClasses, sectionLabelClasses } from '../ui'
 
 /** Show buttons for one written line, with their own full-screen pop-up. */
 function LineShows({ text, script }: { text: string; script?: Script }) {
@@ -364,7 +365,7 @@ function StepChoices({ step, script, night }: { step: TonightStep; script: Scrip
       {/* Characters who see the grimoire (those whose ability allows it): show it, plain and clear. */}
       {seesGrimoire(role) && (
         <button type="button" onClick={() => setShowGrimoire(true)} className={`${buttonClasses} text-sm`}>
-          🔍 Show them the Grimoire
+          <Search className={iconClasses} aria-hidden="true" /> Show them the Grimoire
         </button>
       )}
       {showGrimoire && <GrimoireView script={script} onClose={() => setShowGrimoire(false)} />}
@@ -462,7 +463,7 @@ function StepChoices({ step, script, night }: { step: TonightStep; script: Scrip
             ))}
             {role.nightInfo === 'shows-pair' && (
               <button type="button" onClick={falsePair} className={`${buttonClasses} text-sm`}>
-                ✦ Suggest a false pair
+                <Sparkles className={iconClasses} aria-hidden="true" /> Suggest a false pair
               </button>
             )}
           </div>
@@ -571,7 +572,7 @@ function PairInfo({ step, role, script, night, onShow, impaired }: { step: Tonig
           ))}
         </select>
         <button type="button" onClick={suggest} className={`${buttonClasses} text-sm`}>
-          ✦ Suggest a true pair
+          <Sparkles className={iconClasses} aria-hidden="true" /> Suggest a true pair
         </button>
       </div>
       <p className="text-fg-muted">
@@ -724,7 +725,7 @@ export function NightPanel({ script, night }: { script: Script; night: number })
     <section aria-labelledby="night-title" className={cardClasses}>
       <div className="flex items-baseline justify-between gap-2">
         <h2 id="night-title" className="text-lg font-bold">
-          <span aria-hidden="true" className="text-team-good">☾ </span>
+          <Moon className={`${iconClasses} text-team-good`} aria-hidden="true" />{' '}
           {night === 1 ? 'First night' : `Night ${night}`} script
         </h2>
         <span className="text-sm text-fg-muted">
@@ -778,7 +779,7 @@ export function NightPanel({ script, night }: { script: Script; night: number })
                   <TokenArt role={role} alignment={team?.alignment} showName={false} className="h-9 w-9 shrink-0" />
                 ) : (
                   <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center text-xl text-fg-muted">
-                    {step.order >= 100 ? '☀' : '☾'}
+                    {step.order >= 100 ? <Sun size={22} /> : <Moon size={22} />}
                   </span>
                 )}
                 <div className="min-w-0">
@@ -797,7 +798,7 @@ export function NightPanel({ script, night }: { script: Script; night: number })
                           {i > 0 && ', '}
                           {displayName(players, h.playerId)} (seat {h.seat})
                           {h.dead && <strong className="text-team-evil"> ☠ dead</strong>}
-                          {h.gained && <strong className="text-accent"> ✦ gained this ability</strong>}
+                          {h.gained && <strong className="text-accent"> <Sparkles className={iconClasses} aria-hidden="true" /> gained this ability</strong>}
                           {h.shown && (
                             <strong className="text-accent"> 🍺 Drunk: wake them, but their info can be wrong</strong>
                           )}

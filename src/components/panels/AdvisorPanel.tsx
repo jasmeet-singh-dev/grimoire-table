@@ -1,3 +1,4 @@
+import { Sparkles } from 'lucide-react'
 import { createElement, useCallback, useState, useSyncExternalStore } from 'react'
 import { useLearning } from '../../hooks/useLearning'
 import { ValuesView } from './ValuesView'
@@ -10,7 +11,7 @@ import { useGameStore } from '../../store/gameStore'
 import type { Role, Script } from '../../types'
 import { ALIGNMENT_STYLE } from '../tokens/alignmentStyle'
 import { roleIcon } from '../tokens/roleIcons'
-import { buttonClasses, cardClasses, fieldClasses, primaryButtonClasses } from '../ui'
+import { iconClasses, buttonClasses, cardClasses, fieldClasses, primaryButtonClasses } from '../ui'
 
 const STYLE_HELP: Record<SetupStyle, string> = {
   balanced: 'Fair for both sides, with information, misinformation and a bit of drama.',
@@ -83,7 +84,7 @@ export function AdvisorPanel({ script }: { script: Script }) {
   return (
     <section aria-labelledby="advisor-title" className={cardClasses}>
       <h2 id="advisor-title" className="text-lg font-bold">
-        <span aria-hidden="true" className="text-accent">✦ </span>Setup advisor
+        <Sparkles className={`${iconClasses} text-accent`} aria-hidden="true" /> Setup advisor
       </h2>
       <p className="text-sm text-fg-muted">
         Suggests setups for {players} players that make a good game, not just a random draw.

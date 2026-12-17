@@ -61,7 +61,7 @@ let pending: number | undefined
 function sendState(): void {
   const { seats } = useHostStore.getState()
   const g = useGameStore.getState()
-  const views = playerViews({ script: findScript(g, g.scriptId), players: g.players, phase: g.phase, nominations: g.nominations, executions: g.executions, seats })
+  const views = playerViews({ script: findScript(g, g.scriptId), players: g.players, phase: g.phase, nominations: g.nominations, executions: g.executions, winner: g.winner, seats })
   client?.send({ t: 'state', public: views.public, private: views.private })
 }
 

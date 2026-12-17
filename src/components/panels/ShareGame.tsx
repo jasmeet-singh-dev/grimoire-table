@@ -8,9 +8,12 @@ import { buttonClasses, primaryButtonClasses } from '../ui'
 
 const died = (s: SharedSeat) => (s.died ? `, died ${s.died.kind} ${s.died.number}` : s.dead ? ', died' : '')
 
-/** "Share this game": shows exactly what would be sent, and sends it only on "Send". Hidden where nothing can receive it. */
-export function ShareGame({ game }: { game: HistoryGame }) {
-  const [on, setOn] = useState(false)
+/**
+ * "Share this game": shows exactly what would be sent, and sends it only on "Send". Where nothing
+ * can receive it: hidden, or with `explain`, a line saying where it works.
+ */
+export function ShareGame({ game, explain = false }: { game: HistoryGame; explain?: boolean }) {
+  const [on, setOn] = useState<boolean | null>(null) // null: still asking
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
@@ -20,7 +23,11 @@ export function ShareGame({ game }: { game: HistoryGame }) {
     void sharingIsOn().then((yes) => here && setOn(yes))
     return () => { here = false }
   }, [])
-  if (!on && !shared) return null
+  if (!on && !shared) {
+    return explain && on === false ? (
+      <span className="text-sm text-fg-muted">Sending it to the shared collection works on the hosted site (or <code>npm run play:share</code>); here, download the file and send that.</span>
+    ) : null
+  }
 
   async function run(what: () => Promise<string | null>, done: string) {
     setBusy(true)

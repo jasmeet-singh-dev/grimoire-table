@@ -1,10 +1,17 @@
 # Grimoire
 
-A Storyteller's tracker for in-person social deduction games: Werewolf, Mafia, and scripts you import as
-JSON. Players keep their real cards; the app keeps track of the game. How it is built and what it gave:
-`ARCHITECTURE.md`.
+A Storyteller's companion for social deduction games played at a real table: Werewolf, Mafia, and any
+script you import as JSON. Players keep their real cards; the grimoire keeps track of everything else.
 
-Fan-made; not affiliated with any game's publisher.
+- **Runs the night** in wake order: who to wake, what to say, and the true (or false) answer.
+- **Runs the day:** nominations, votes, executions, and who has won.
+- **Puts players' phones in the game** if you want: type a room code, wait at the door, and see your own
+  character and the town.
+- **Suggests balanced setups**, learned from simulated games.
+
+How it is built, and what it gave: [ARCHITECTURE.md](ARCHITECTURE.md).
+
+> Fan-made; not affiliated with any game's publisher.
 
 ## Needs
 

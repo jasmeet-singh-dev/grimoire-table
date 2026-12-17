@@ -1,3 +1,4 @@
+import { Moon, Settings } from 'lucide-react'
 import { setupCounts, type SetupCounts } from '../../game/setup'
 import { useGameStore } from '../../store/gameStore'
 import type { Script } from '../../types'
@@ -7,6 +8,7 @@ import { countValue } from '../../balance/count'
 import type { Role } from '../../types'
 import { ALIGNMENT_STYLE } from '../tokens/alignmentStyle'
 import { roleIcon } from '../tokens/roleIcons'
+import { iconClasses } from '../ui'
 
 /** The current script, grouped by team, showing which seats hold each character. */
 export function ScriptSheet({ script }: { script: Script }) {
@@ -132,7 +134,7 @@ function NightOrder({ script }: { script: Script }) {
       {lists.map((l) => (
         <div key={l.title}>
           <h3 className="font-bold">
-            <span aria-hidden="true" className="text-team-good">☾ </span>
+            <Moon className={`${iconClasses} text-team-good`} aria-hidden="true" />{' '}
             {l.title}
           </h3>
           <ol className="mt-1 list-decimal space-y-0.5 pl-6 text-sm">
@@ -198,7 +200,7 @@ function ReadRules({ role }: { role: Role }) {
     role.oncePerGame ? 'once per game' : '',
     role.targetToken ? `"${role.targetToken.label}" token` : '',
   ].filter(Boolean)
-  return <p className="text-xs text-accent">⚙ Rules read from the ability: {parts.join(', ')}. Check them.</p>
+  return <p className="text-xs text-accent"><Settings className={iconClasses} aria-hidden="true" /> Rules read from the ability: {parts.join(', ')}. Check them.</p>
 }
 
 /** What might need a look before playing this script (only shown when there is something). */

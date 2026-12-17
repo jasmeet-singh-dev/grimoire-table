@@ -1,10 +1,11 @@
+import { Moon, PencilLine, Sun } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { currentGame, downloadText, gameDataFile, gameDataFileName, historySnapshot, onHistoryChange, reviewGame } from '../../store/history'
 import { createPortal } from 'react-dom'
 import { buildReport, reportText } from '../../game/report'
 import { findScript, useGameStore } from '../../store/gameStore'
 import { ShareGame } from './ShareGame'
-import { buttonClasses, primaryButtonClasses, sectionLabelClasses } from '../ui'
+import { iconClasses, buttonClasses, primaryButtonClasses, sectionLabelClasses } from '../ui'
 
 /** The end-of-game report: who was who, who did what to whom, and how it ended. */
 export function ReportView({ onClose }: { onClose: () => void }) {
@@ -109,7 +110,7 @@ export function ReportView({ onClose }: { onClose: () => void }) {
                     <td className="p-2">{c.seat}</td>
                     <td className="p-2 font-bold">
                       {c.name}
-                      {c.note && <p className="font-normal text-fg-muted">✎ {c.note}</p>}
+                      {c.note && <p className="font-normal text-fg-muted"><PencilLine className={iconClasses} aria-hidden="true" /> {c.note}</p>}
                     </td>
                     <td className="p-2">
                       {c.character}
@@ -142,7 +143,7 @@ export function ReportView({ onClose }: { onClose: () => void }) {
                 <li key={t.title} className="rounded-xl border border-line bg-panel p-3">
                   <h4 className="font-bold">
                     <span aria-hidden="true" className={t.kind === 'night' ? 'text-team-good' : 'text-accent'}>
-                      {t.kind === 'night' ? '☾ ' : '☀ '}
+                      {t.kind === 'night' ? <Moon className={iconClasses} aria-hidden="true" /> : <Sun className={iconClasses} aria-hidden="true" />}{' '}
                     </span>
                     {t.title}
                   </h4>
@@ -219,7 +220,7 @@ function GameReview() {
         <button type="button" onClick={() => downloadText(gameDataFileName(), gameDataFile(games))} className={buttonClasses}>
           Download game data
         </button>
-        <ShareGame game={game} />
+        <ShareGame game={game} explain />
         <span className="text-sm text-fg-muted">
           the file has all {games.length} finished game{games.length === 1 ? '' : 's'}, without names (for the simulation)
         </span>

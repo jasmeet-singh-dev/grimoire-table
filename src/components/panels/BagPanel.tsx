@@ -1,3 +1,4 @@
+import { Dices, Moon } from 'lucide-react'
 import { createElement, useState } from 'react'
 import { LEARNED_BALANCE } from '../../data/learnedBalance'
 import { countVerdict, fairCount, setupCount } from '../../balance/count'
@@ -7,7 +8,7 @@ import type { Script } from '../../types'
 import { ALIGNMENT_STYLE } from '../tokens/alignmentStyle'
 import { roleIcon } from '../tokens/roleIcons'
 import { RedHerringPicker } from './RedHerringPicker'
-import { buttonClasses, cardClasses, fieldClasses, primaryButtonClasses } from '../ui'
+import { iconClasses, buttonClasses, cardClasses, fieldClasses, primaryButtonClasses } from '../ui'
 
 /** Setup: pick the character tokens for the bag (with the right numbers), then deal them. */
 export function BagPanel({ script }: { script: Script }) {
@@ -55,7 +56,7 @@ export function BagPanel({ script }: { script: Script }) {
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-accent bg-raised p-3">
           <p className="font-bold">Everyone has a character. The game starts at night.</p>
           <button type="button" onClick={advancePhase} className={primaryButtonClasses}>
-            ☾ Start the first night
+            <Moon className={iconClasses} aria-hidden="true" /> Start the first night
           </button>
         </div>
       )}
@@ -180,7 +181,7 @@ export function BagPanel({ script }: { script: Script }) {
 
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={() => { randomizeBag(); setDealt(false) }} className={buttonClasses}>
-          🎲 Random bag
+          <Dices className={iconClasses} aria-hidden="true" /> Random bag
         </button>
         <button type="button" onClick={() => { clearBag(); setDealt(false) }} disabled={bag.length === 0} className={buttonClasses}>
           Empty

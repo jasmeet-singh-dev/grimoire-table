@@ -19,3 +19,6 @@ export const cardClasses =
 /** The main action button (gold). */
 export const primaryButtonClasses =
   `min-h-11 rounded-lg border border-accent bg-accent px-4 font-bold text-sunken shadow-sm hover:brightness-110 hover:shadow-[0_0_18px_rgb(212_165_95/0.3)] disabled:opacity-50 ${press}`
+
+/** A line icon inside text or a button, the size of the letters. */
+export const iconClasses = 'inline-block size-[1.15em] align-[-0.2em]'

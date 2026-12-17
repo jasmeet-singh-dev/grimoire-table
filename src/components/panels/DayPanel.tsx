@@ -65,7 +65,7 @@ export function DayPanel({ day }: { day: number }) {
   return (
     <section aria-labelledby="day-title" className={cardClasses}>
       <MadnessWatch script={script} />
-      <div className="flex items-baseline justify-between">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <h2 id="day-title" className="text-lg font-bold">
           {trial ? 'Nominations & trial' : seconded ? 'Nominations' : plurality ? 'Accusations' : 'Nominations'} · Day {day}
         </h2>

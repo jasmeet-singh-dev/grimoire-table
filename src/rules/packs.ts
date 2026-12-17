@@ -7,8 +7,8 @@ import type { Program } from './language'
 // nothing, and the grimoire runs those characters by their settings and the Storyteller.
 // Werewolf and Mafia have packs of their own (folk games, public).
 //
-// Each script reads its own game's pack: the same id can mean different characters (the
-// a Werewolf Witch is not every game's Witch).
+// Each script reads its own game's pack: the same id can mean different characters (a
+// Werewolf Witch is not every game's Witch).
 
 const FILES = import.meta.glob<Record<string, Program>>('../../packs/*/programs.json', { eager: true, import: 'default' })
 

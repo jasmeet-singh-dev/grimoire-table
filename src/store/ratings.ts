@@ -2,8 +2,8 @@
 // (−2) to Very good (+2). The character value model treats these as evidence, next to
 // the simulator, the ability text and your real games.
 //
-// Keyed by character id and team, because names repeat: Werewolf's Witch is good, the
-// another game's Witch may be an evil Minion.
+// Keyed by character id and team, because names repeat: Werewolf's Witch is good, another
+// game's Witch may be an evil Minion.
 
 export const RATINGS_STORAGE_KEY = 'grimoire-ratings'
 

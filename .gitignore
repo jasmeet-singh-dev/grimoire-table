@@ -22,7 +22,6 @@ shared-games.sqlite*
 # Cloudflare test runs (npm run play:cloudflare)
 .wrangler
 
-# Write-ups stay on this computer: only README.md and ARCHITECTURE.md go in git
 *.md
 !/README.md
 !/ARCHITECTURE.md

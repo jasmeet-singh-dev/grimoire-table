@@ -6,7 +6,7 @@ export async function copyText(text: string): Promise<boolean> {
       return true
     }
   } catch {
-    // not allowed: the old way
+    // not allowed here: copy through a hidden text box instead
   }
   const box = document.createElement('textarea')
   box.value = text

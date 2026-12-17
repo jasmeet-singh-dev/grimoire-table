@@ -1,28 +1,77 @@
 # Architecture: what we built and what it gave
 
-## The big picture
+Grimoire runs in the browser. The Storyteller holds the grimoire; players can follow on their phones
+through a small room server. Nothing about the game leaves the table unless the Storyteller chooses to
+share a finished one.
 
-```text
- Storyteller's browser                         Players' phones
- ┌──────────────────────┐                      ┌────────────────┐
- │ React app (src/)     │                      │ Player page    │
- │  game rules          │   WebSocket          │ (src/player)   │
- │  game state (store)  │◄──────┐      ┌──────►│                │
- └──────────────────────┘       │      │       └────────────────┘
-                              ┌─┴──────┴─┐
-                              │ Room     │  laptop: server/
-                              │ server   │  online: cloudflare/
-                              └──────────┘
+## How the parts fit together
+
+```mermaid
+flowchart LR
+    subgraph app["Storyteller's browser"]
+        UI["Screens<br/>src/components"]
+        G["Game rules<br/>src/game"]
+        ST["Game state<br/>Zustand store"]
+        ADV["Setup advisor<br/>src/balance"]
+    end
+
+    subgraph rooms["Game rooms"]
+        R["Room logic<br/>src/net/rooms.ts"]
+        L["Laptop server<br/>server/"]
+        CF["Cloudflare Worker<br/>one Durable Object per room"]
+    end
+
+    B[("Rule language<br/>src/rules/blocks.json")]
+    S[("Browser storage<br/>localStorage")]
+    J["Imported script<br/>JSON"]
+    P1["Player's phone<br/>src/player"]
+    P2["Player's phone"]
+
+    UI --> G --> ST --> UI
+    ST --> S
+    ADV --> UI
+    J -->|ability text read into blocks| B
+    B --> G
+    ST <-->|WebSocket| R
+    R <-->|WebSocket| P1
+    R <-->|WebSocket| P2
+    R --- L
+    R --- CF
 ```
 
-- **The app** runs in the browser: a single-page app (React + TypeScript, built with Vite). The game's
-  state lives in a store (Zustand) and is saved in the browser (localStorage), so a refresh loses nothing.
-- **The rules** are plain functions: the game so far plus an action gives the next state. No screen code
-  is mixed in, so they are easy to test.
-- **Characters** are written in a small rule language (JSON "blocks", `src/rules/blocks.json`). An
-  imported script's ability text is read into those blocks, so new characters work without new code.
-- **Players' phones** are optional. They connect to a room through a WebSocket. The room is a relay: it
-  passes each phone only what that player may see.
+- **The rules are plain functions:** the game so far plus an action gives the next state. No screen code is
+  mixed in, so they are easy to test.
+- **Characters are data, not code.** Each ability is written as JSON "blocks". An imported script's
+  ability text is read into blocks, so new characters work without new code.
+- **One room logic for both servers.** The laptop and Cloudflare run the same `rooms.ts`; only the
+  network around it differs.
+- **Nothing is lost on a refresh:** the game is saved in the browser after every change.
+
+## A game with players' phones
+
+```mermaid
+sequenceDiagram
+    participant ST as Storyteller
+    participant R as Room
+    participant P as Player's phone
+
+    ST->>R: open a room
+    R-->>ST: room code, for example EMBER-52-K7QM
+    P->>R: join with the code and a name
+    R-->>ST: someone is waiting at the door
+    ST->>R: let them in
+    R-->>P: you are in
+    Note over ST,R: the player sits down by themselves<br/>at the seat with their name, or the first free one
+    loop every change in the game
+        ST->>R: public view + one private view per player
+        R-->>P: the public view + only this player's private view
+    end
+    ST->>R: end the game
+    R-->>P: the game is over
+    Note over R: the room is deleted<br/>(online, also after 12 idle hours)
+```
+
+Nobody sees anything before they are let in, and no phone ever gets another player's private view.
 
 ## The parts
 
@@ -39,30 +88,40 @@
 | `src/player` | A player's own screen |
 | `src/entry` | The 3D welcome table (three.js) |
 | `server/` | The room server for a laptop on home Wi-Fi |
-| `cloudflare/` | The same rooms online: one Worker, one Durable Object per room |
+| `cloudflare/` | The same rooms online |
 | `packs/` | Werewolf and Mafia characters in the rule language |
 | `tests/` | Tests (Vitest), laid out like `src/` |
 
-## What we did, and the result of each
+## What we did, and what it gave
 
-- **Rule language and reader.** Werewolf and Mafia are written in it; imported scripts are read into it,
-  and the script sheet names any character whose night steps had to be guessed.
-- **Setup advisor.** Trained on simulated games played by learning agents (the simulation itself is not
-  part of this copy). In the simulation, the agents' Mafia town wins 29.5% against 11.8% for lynching at
-  random (Braverman, Etesami & Mossel 2008); against real online Werewolf games (Wu et al. 2024) town
-  wins are 37% against 49%, so the advisor gives a rough guide, not exact odds.
-- **Players' phones.** A room per game with a typed code (QR as an extra). Players wait until the
-  Storyteller lets them in, sit down by themselves, and see only the public view and their own private
-  view. The same room logic (`src/net/rooms.ts`) runs on the laptop and on Cloudflare. Result: a full
-  10-player game ran through the real buttons with no errors, and attack checks (36 on the laptop server,
-  45 on Cloudflare) all passed.
-- **Game history and sharing.** Finished games are saved in the browser with an end-of-game report.
-  "Share this game" sends one finished game without names, only when you press Send.
+### The rule language and its reader
 
-## How a game with phones flows
+Werewolf and Mafia are written in it, and imported scripts are read into it. The script sheet names any
+character whose night steps had to be guessed, so the Storyteller knows what to double-check.
 
-1. The Storyteller opens a room and gets a code.
-2. Players type the code and wait at the door.
-3. The Storyteller lets them in; they take seats.
-4. Each change is sent as a public view (everyone) and a private view (one per player).
-5. When the game ends the room is deleted; online, an idle room is also deleted after 12 hours.
+### The setup advisor
+
+It was trained on simulated games played by learning agents (the simulation itself is not part of this
+copy).
+
+| Check | Agents | Comparison |
+| --- | --- | --- |
+| Mafia town wins | 29.5% | 11.8% lynching at random (Braverman, Etesami & Mossel 2008) |
+| Werewolf town wins | 37% | 49% in 18,847 real online games (Wu et al. 2024) |
+| Evil caught on day 1 (Werewolf) | 10% | 37% in real games |
+
+The agents beat random play by far but read the table worse than people do, so the advisor is a rough
+guide, not exact odds.
+
+### Players' phones
+
+Rooms with a typed code (the QR code is only a shortcut), a door the Storyteller opens, automatic seating,
+and a separate private view for each player.
+
+**Result:** a full 10-player game ran through the real buttons with no errors, and every attack check
+passed: 36 on the laptop server and 45 on Cloudflare.
+
+### Game history and sharing
+
+Finished games are saved in the browser with an end-of-game report. "Share this game" sends one finished
+game, without names, only when the Storyteller presses Send.

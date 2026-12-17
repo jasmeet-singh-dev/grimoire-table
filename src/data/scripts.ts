@@ -191,8 +191,8 @@ export const werewolfScript: Script = {
  * Mafia: the classic party game, played like our Werewolf (a moderator, every role called
  * every night, nominate → second → a majority lynches). The roles are the ones most
  * groups use: the core (Mafia, Detective, Doctor, Townspeople) plus the common optional
- * ones (Godfather, Roleblocker, Framer, Vigilante, Jester). The Mafia grows with the group:
- * 1 from 5 players, 2 from 7, 3 from 10, 4 from 14; special Mafia roles take one of those seats.
+ * ones (Godfather, Roleblocker, Framer, Vigilante, Jester). The Mafia grows with the group, one
+ * for every 4 players (see setupCount); special Mafia roles take one of those seats.
  */
 const sameEveryNight = act('Call this every night, in play or not, in the same words, so nobody can tell who is in the game.')
 export const mafiaScript: Script = {
@@ -302,8 +302,7 @@ export const mafiaScript: Script = {
       multiple: true,
       nightTargets: 1,
       kills: true,
-      // One Mafia member for every 5 players, as the groups you have played with do (2026-11-26):
-      // 1 for 5–9, 2 for 10–14, 3 for 15–19, 4 from 20.
+      // One Mafia member for every 4 players: 1 for 5–7, 2 for 8–11, 3 for 12–15, 4 for 16–19, 5 from 20.
       setupCount: { table: [{ from: 5, count: 1 }, { from: 8, count: 2 }, { from: 12, count: 3 }, { from: 16, count: 4 }, { from: 20, count: 5 }] },
       firstNight: 20,
       otherNight: 20,
