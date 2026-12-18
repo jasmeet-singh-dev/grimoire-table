@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // Relative paths, so the built site works at any address (GitHub Pages serves it under /grimoire/).
+  // Relative paths, so the built site works at any address.
   base: './',
   build: {
     // Two pages: the grimoire, and the simulation lab (lab.html; the public copy has no lab).

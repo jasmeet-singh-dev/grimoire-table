@@ -55,7 +55,7 @@ export async function handleGames(request: Request, db: Db, options: { visitor?:
   }
 }
 
-/** `alsoFrom`: another site allowed to send games here (when the app lives elsewhere, such as GitHub Pages). */
+/** `alsoFrom`: another site allowed to send games here (when the app lives at another address). */
 async function answerGames(request: Request, db: Db, { visitor = '', alsoFrom = '', now = new Date() }: { visitor?: string; alsoFrom?: string; now?: Date }): Promise<Response> {
   const origin = request.headers.get('origin')
   const same = !origin || origin === new URL(request.url).origin

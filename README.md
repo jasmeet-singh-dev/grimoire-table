@@ -27,10 +27,12 @@ npm run play    # the app plus game rooms for players' phones on the same Wi-Fi
 
 ## Put it online
 
-| Where | What works | How |
-| --- | --- | --- |
-| Netlify, GitHub Pages, any static host | The app only (no players' phones) | `npm run build`, publish `dist/` (`netlify.toml` is set up) |
-| Cloudflare | The app, players' phones and game sharing | `npm run deploy` |
+Cloudflare runs all of it (the app, players' phones and game sharing) as one Worker:
+
+```bash
+npx wrangler@4 login   # once
+npm run deploy
+```
 
 ## Check
 

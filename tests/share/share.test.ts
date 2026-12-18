@@ -102,8 +102,8 @@ describe('the receiving end', () => {
     for (let i = 0; i < 25; i++) codes.push((await ask('POST', shared)).status)
     expect(codes.filter((c) => c === 201)).toHaveLength(20)
     expect((await ask('POST', shared, { visitor: 'someone else' })).status).toBe(201)
-    const now = new Date('2026-12-18T10:00:00Z')
-    await db.prepare('INSERT INTO days (day, games) VALUES (?, ?)').bind('2026-12-18', 2000).run()
+    const now = new Date('2030-06-01T10:00:00Z')
+    await db.prepare('INSERT INTO days (day, games) VALUES (?, ?)').bind('2030-06-01', 2000).run()
     expect((await ask('POST', shared, { visitor: 'a third', now })).status).toBe(429)
   })
 

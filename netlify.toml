@@ -1,7 +1,0 @@
-# Netlify: build the site and publish it.
-[build]
-  command = "npm run build"
-  publish = "dist"
-# (The security headers are in public/_headers.)
-[build.environment]
-  NODE_VERSION = "22"
